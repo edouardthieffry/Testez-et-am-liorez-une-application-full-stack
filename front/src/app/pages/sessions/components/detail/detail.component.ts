@@ -1,5 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Teacher } from '../../../../core/models/teacher.interface';
@@ -25,7 +25,7 @@ export class DetailComponent implements OnInit {
   public userId: string;
 
   private route = inject(ActivatedRoute);
-  private fb = inject(FormBuilder);
+  private destroyRef = inject(DestroyRef);
   private sessionService = inject(SessionService);
   private sessionApiService = inject(SessionApiService);
   private teacherService = inject(TeacherService);
@@ -49,7 +49,8 @@ export class DetailComponent implements OnInit {
   public delete(): void {
     this.sessionApiService
       .delete(this.sessionId)
-      .subscribe((_: any) => {
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
           this.matSnackBar.open('Session deleted !', 'Close', { duration: 3000 });
           this.router.navigate(['sessions']);
         }
@@ -57,21 +58,29 @@ export class DetailComponent implements OnInit {
   }
 
   public participate(): void {
-    this.sessionApiService.participate(this.sessionId, this.userId).subscribe(_ => this.fetchSession());
+    this.sessionApiService
+      .participate(this.sessionId, this.userId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(_ => this.fetchSession());
   }
 
   public unParticipate(): void {
-    this.sessionApiService.unParticipate(this.sessionId, this.userId).subscribe(_ => this.fetchSession());
+    this.sessionApiService
+      .unParticipate(this.sessionId, this.userId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(_ => this.fetchSession());
   }
 
   private fetchSession(): void {
     this.sessionApiService
       .detail(this.sessionId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((session: Session) => {
         this.session = session;
         this.isParticipate = session.users.some(u => u === this.sessionService.sessionInformation!.id);
         this.teacherService
           .detail(session.teacher_id.toString())
+          .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe((teacher: Teacher) => this.teacher = teacher);
       });
   }
