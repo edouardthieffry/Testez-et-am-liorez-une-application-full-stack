@@ -9,10 +9,11 @@ import { Session } from '../../../../core/models/session.interface';
 import { SessionApiService } from '../../../../core/service/session-api.service';
 import { MaterialModule } from "../../../../shared/material.module";
 import { CommonModule } from "@angular/common";
+import { FlexModule } from '@angular/flex-layout';
 
 @Component({
   selector: 'app-detail',
-  imports: [CommonModule, MaterialModule],
+  imports: [CommonModule, MaterialModule, FlexModule],
   templateUrl: './detail.component.html',
   styleUrls: ['./detail.component.scss']
 })

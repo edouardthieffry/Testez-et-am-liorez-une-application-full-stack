@@ -2,17 +2,18 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, Router } from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { Session } from '../../../../core/models/session.interface';
 import { SessionService } from '../../../../core/service/session.service';
 import { TeacherService } from '../../../../core/service/teacher.service';
 import { SessionApiService } from '../../../../core/service/session-api.service';
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from '../../../../shared/material.module';
+import {FlexModule} from "@angular/flex-layout";
 
 @Component({
   selector: 'app-form',
-  imports: [CommonModule, MaterialModule],
+  imports: [CommonModule, MaterialModule, FlexModule, RouterLink],
   templateUrl: './form.component.html',
   styleUrls: ['./form.component.scss']
 })

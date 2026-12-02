@@ -5,9 +5,10 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../core/service/auth.service';
 import { RegisterRequest } from '../../core/models/registerRequest.interface';
 import { MaterialModule } from "../../shared/material.module";
+import { FlexModule } from '@angular/flex-layout';
 @Component({
   selector: 'app-register',
-  imports: [MaterialModule],
+  imports: [MaterialModule, FlexModule],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss']
 })
