@@ -21,7 +21,7 @@ export class SessionApiService {
     return this.httpClient.get<Session>(`${this.pathService}/${id}`);
   }
 
-  public delete(id: string): Observable<any> {
+  public delete(id: string): Observable<void> {
     return this.httpClient.delete(`${this.pathService}/${id}`);
   }
 
