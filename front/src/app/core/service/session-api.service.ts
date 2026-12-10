@@ -22,7 +22,7 @@ export class SessionApiService {
   }
 
   public delete(id: string): Observable<void> {
-    return this.httpClient.delete(`${this.pathService}/${id}`);
+    return this.httpClient.delete<void>(`${this.pathService}/${id}`);
   }
 
   public create(session: Session): Observable<Session> {
