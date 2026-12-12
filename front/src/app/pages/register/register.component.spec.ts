@@ -68,4 +68,20 @@ describe('RegisterComponent', () => {
 
     expect(component.form.valid).toBe(true);
   });
+  it('sends the profile and navigates to login after successful registration', () => {
+    authService.register.mockReturnValue(of(void 0));
+    const request = {
+      email: 'user@example.com',
+      firstName: 'Alexandre',
+      lastName: 'Martin',
+      password: 'secure-password',
+    };
+    component.form.setValue(request);
+
+    component.submit();
+
+    expect(authService.register).toHaveBeenCalledWith(request);
+    expect(router.navigate).toHaveBeenCalledWith(['/login']);
+    expect(component.onError).toBe(false);
+  });
 });
