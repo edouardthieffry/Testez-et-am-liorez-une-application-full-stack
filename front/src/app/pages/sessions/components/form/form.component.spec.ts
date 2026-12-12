@@ -75,6 +75,7 @@ describe('FormComponent', () => {
   });
 
   it('initializes an empty form in create mode', () => {
+    // En mode création, le formulaire est vide et aucune session existante n'est chargée.
     expect(component.onUpdate).toBe(false);
     expect(component.sessionForm?.value).toEqual({
       name: '',
@@ -86,22 +87,27 @@ describe('FormComponent', () => {
   });
 
   it('requires a session name', () => {
+    // Le nom doit être renseigné pour rendre le formulaire valide.
     expect(component.sessionForm?.controls['name'].hasError('required')).toBe(true);
   });
 
   it('requires a session date', () => {
+    // La date est également un champ obligatoire.
     expect(component.sessionForm?.controls['date'].hasError('required')).toBe(true);
   });
 
   it('requires a teacher', () => {
+    // Une session doit être associée à un professeur.
     expect(component.sessionForm?.controls['teacher_id'].hasError('required')).toBe(true);
   });
 
   it('requires a description', () => {
+    // La description ne peut pas être laissée vide.
     expect(component.sessionForm?.controls['description'].hasError('required')).toBe(true);
   });
 
   it('accepts a complete session form', () => {
+    // Avec tous les champs remplis, le formulaire doit être valide.
     component.sessionForm?.setValue({
       name: 'Morning yoga',
       date: '2026-01-15',
@@ -113,6 +119,7 @@ describe('FormComponent', () => {
   });
 
   it('creates a session and shows confirmation before navigating to the list', () => {
+    // Vérifie l'envoi des valeurs du formulaire et les effets après la création.
     const sessionFormValue = {
       name: 'Morning yoga',
       date: '2026-01-15',
@@ -132,6 +139,7 @@ describe('FormComponent', () => {
   });
 
   it('loads the existing session and initializes the form in update mode', () => {
+    // L'URL de modification doit charger la session et préremplir ses champs.
     component = createComponent('/sessions/update/42');
 
     expect(component.onUpdate).toBe(true);
@@ -146,6 +154,7 @@ describe('FormComponent', () => {
   });
 
   it('updates the session and shows confirmation before navigating to the list', () => {
+    // Vérifie l'identifiant transmis au service et les effets après la mise à jour.
     component = createComponent('/sessions/update/42');
     const sessionFormValue = {
       name: 'Updated yoga',
@@ -166,6 +175,7 @@ describe('FormComponent', () => {
   });
 
   it('redirects a non-admin user to the session list', () => {
+    // Un utilisateur sans droits d'administration ne peut pas gérer les sessions.
     sessionService.sessionInformation = { admin: false };
     const fixture = TestBed.createComponent(FormComponent);
     fixture.detectChanges();
