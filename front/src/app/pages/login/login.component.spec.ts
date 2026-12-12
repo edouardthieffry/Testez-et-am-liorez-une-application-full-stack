@@ -4,6 +4,8 @@ import { expect, jest } from '@jest/globals';
 import { AuthService } from '../../core/service/auth.service';
 import { SessionService } from '../../core/service/session.service';
 import { LoginComponent } from './login.component';
+import {SessionInformation} from "../../core/models/sessionInformation.interface";
+import {of, throwError} from "rxjs";
 
 describe('LoginComponent', () => {
   // Remplace les dépendances réelles par des fonctions espionnes : aucun appel
@@ -57,5 +59,38 @@ describe('LoginComponent', () => {
     component.form.controls.email.setValue('user@example.com');
     component.form.controls.password.setValue('password');
     expect(component.form.valid).toBe(true);
+  });
+  it('stores the session and navigates to sessions after a successful login', () => {
+    const response: SessionInformation = {
+      token: 'token',
+      type: 'Bearer',
+      id: 1,
+      username: 'user@example.com',
+      firstName: 'Test',
+      lastName: 'User',
+      admin: false,
+    };
+    authService.login.mockReturnValue(of(response));
+    component.form.setValue({ email: 'user@example.com', password: 'password' });
+
+    component.submit();
+
+    expect(authService.login).toHaveBeenCalledWith({
+      email: 'user@example.com',
+      password: 'password',
+    });
+    expect(sessionService.logIn).toHaveBeenCalledWith(response);
+    expect(router.navigate).toHaveBeenCalledWith(['/sessions']);
+  });
+
+  it('sets the error state when login fails', () => {
+    authService.login.mockReturnValue(throwError(() => new Error('Unauthorized')));
+    component.form.setValue({ email: 'user@example.com', password: 'wrong-password' });
+
+    component.submit();
+
+    expect(component.onError).toBe(true);
+    expect(sessionService.logIn).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 });
