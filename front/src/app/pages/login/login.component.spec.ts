@@ -36,4 +36,26 @@ describe('LoginComponent', () => {
   it('invalid form when empty', () => {
     expect(component.form.invalid).toBe(true);
   });
+  it('requires an email', () => {
+    component.form.controls.email.setValue('');
+    component.form.controls.password.setValue('password');
+    expect(component.form.controls.email.hasError('required')).toBe(true);
+  });
+
+  it('rejects an email with an invalid format', () => {
+    component.form.controls.email.setValue('not-an-email');
+    expect(component.form.controls.email.hasError('email')).toBe(true);
+  });
+
+  it('requires a password', () => {
+    component.form.controls.email.setValue('user@example.com');
+    component.form.controls.password.setValue('');
+    expect(component.form.controls.password.hasError('required')).toBe(true);
+  });
+
+  it('accepts a valid email and password', () => {
+    component.form.controls.email.setValue('user@example.com');
+    component.form.controls.password.setValue('password');
+    expect(component.form.valid).toBe(true);
+  });
 });
