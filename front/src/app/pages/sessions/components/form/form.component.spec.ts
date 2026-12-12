@@ -95,4 +95,14 @@ describe('FormComponent', () => {
   it('requires a description', () => {
     expect(component.sessionForm?.controls['description'].hasError('required')).toBe(true);
   });
+  it('accepts a complete session form', () => {
+    component.sessionForm?.setValue({
+      name: 'Morning yoga',
+      date: '2026-01-15',
+      teacher_id: 3,
+      description: 'A gentle class',
+    });
+
+    expect(component.sessionForm?.valid).toBe(true);
+  });
 });
