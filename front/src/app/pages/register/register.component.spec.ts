@@ -84,4 +84,20 @@ describe('RegisterComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
     expect(component.onError).toBe(false);
   });
+
+  it('sets the error state when registration fails', () => {
+    authService.register.mockReturnValue(throwError(() => new Error('Email already used')));
+    component.form.setValue({
+      email: 'user@example.com',
+      firstName: 'Alexandre',
+      lastName: 'Martin',
+      password: 'secure-password',
+    });
+
+    component.submit();
+
+    expect(authService.register).toHaveBeenCalled();
+    expect(component.onError).toBe(true);
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
 });
