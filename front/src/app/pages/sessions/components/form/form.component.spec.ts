@@ -139,5 +139,26 @@ describe('FormComponent', () => {
       description: 'A gentle class',
     });
   });
+  it('updates the session and shows confirmation before navigating to the list', () => {
+    router.url = '/sessions/update/42';
+    const fixture = TestBed.createComponent(FormComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    const sessionFormValue = {
+      name: 'Updated yoga',
+      date: '2026-01-16',
+      teacher_id: 3,
+      description: 'An updated class',
+    };
+    component.sessionForm?.setValue(sessionFormValue);
 
+    component.submit();
+
+    expect(sessionApiService.update).toHaveBeenCalledWith('42', sessionFormValue);
+    expect(snackBar.open).toHaveBeenCalledWith('Session updated !', 'Close', {
+      duration: 3000,
+    });
+    expect(router.navigate).toHaveBeenCalledWith(['sessions']);
+    expect(sessionApiService.create).not.toHaveBeenCalled();
+  });
 });
