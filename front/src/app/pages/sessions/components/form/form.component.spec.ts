@@ -35,10 +35,17 @@ describe('FormComponent', () => {
     users: [],
   };
 
+  // Crée le composant après avoir configuré l'URL afin de tester les deux modes.
+  function createComponent(url = '/sessions/create'): FormComponent {
+    router.url = url;
+    const fixture = TestBed.createComponent(FormComponent);
+    fixture.detectChanges();
+    return fixture.componentInstance;
+  }
+
   beforeEach(async () => {
     jest.clearAllMocks();
     sessionService.sessionInformation = { admin: true };
-    router.url = '/sessions/create';
     sessionApiService.detail.mockReturnValue(of(existingSession));
     sessionApiService.create.mockReturnValue(of(existingSession));
     sessionApiService.update.mockReturnValue(of(existingSession));
@@ -64,9 +71,7 @@ describe('FormComponent', () => {
       })
       .compileComponents();
 
-    const fixture = TestBed.createComponent(FormComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    component = createComponent();
   });
 
   it('initializes an empty form in create mode', () => {
@@ -95,6 +100,7 @@ describe('FormComponent', () => {
   it('requires a description', () => {
     expect(component.sessionForm?.controls['description'].hasError('required')).toBe(true);
   });
+
   it('accepts a complete session form', () => {
     component.sessionForm?.setValue({
       name: 'Morning yoga',
@@ -105,6 +111,7 @@ describe('FormComponent', () => {
 
     expect(component.sessionForm?.valid).toBe(true);
   });
+
   it('creates a session and shows confirmation before navigating to the list', () => {
     const sessionFormValue = {
       name: 'Morning yoga',
@@ -123,11 +130,9 @@ describe('FormComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['sessions']);
     expect(sessionApiService.update).not.toHaveBeenCalled();
   });
+
   it('loads the existing session and initializes the form in update mode', () => {
-    router.url = '/sessions/update/42';
-    const fixture = TestBed.createComponent(FormComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    component = createComponent('/sessions/update/42');
 
     expect(component.onUpdate).toBe(true);
     expect(route.snapshot.paramMap.get).toHaveBeenCalledWith('id');
@@ -139,11 +144,9 @@ describe('FormComponent', () => {
       description: 'A gentle class',
     });
   });
+
   it('updates the session and shows confirmation before navigating to the list', () => {
-    router.url = '/sessions/update/42';
-    const fixture = TestBed.createComponent(FormComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    component = createComponent('/sessions/update/42');
     const sessionFormValue = {
       name: 'Updated yoga',
       date: '2026-01-16',
@@ -160,5 +163,13 @@ describe('FormComponent', () => {
     });
     expect(router.navigate).toHaveBeenCalledWith(['sessions']);
     expect(sessionApiService.create).not.toHaveBeenCalled();
+  });
+
+  it('redirects a non-admin user to the session list', () => {
+    sessionService.sessionInformation = { admin: false };
+    const fixture = TestBed.createComponent(FormComponent);
+    fixture.detectChanges();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/sessions']);
   });
 });
