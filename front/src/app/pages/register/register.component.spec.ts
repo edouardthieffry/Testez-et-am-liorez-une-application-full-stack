@@ -1,40 +1,35 @@
-import { HttpClientModule } from '@angular/common/http';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { expect } from '@jest/globals';
-
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { expect, jest } from '@jest/globals';
+import { AuthService } from '../../core/service/auth.service';
 import { RegisterComponent } from './register.component';
 
 describe('RegisterComponent', () => {
+  // Ces espions remplacent le service HTTP réel et le routeur pour isoler la logique d'inscription du composant.
+  const authService = { register: jest.fn() };
+  const router = { navigate: jest.fn() };
+
   let component: RegisterComponent;
-  let fixture: ComponentFixture<RegisterComponent>;
 
   beforeEach(async () => {
+    // Chaque test repart sans historique d'appels des tests précédents.
+    jest.clearAllMocks();
+
     await TestBed.configureTestingModule({
-      imports: [
-        RegisterComponent,
-        BrowserAnimationsModule,
-        HttpClientModule,
-        ReactiveFormsModule,  
-        MatCardModule,
-        MatFormFieldModule,
-        MatIconModule,
-        MatInputModule
-      ]
+      imports: [RegisterComponent],
+      providers: [
+        { provide: AuthService, useValue: authService },
+        { provide: Router, useValue: router },
+      ],
     })
+      // Cette suite vérifie la logique du composant ; le rendu est testé séparément.
+      .overrideComponent(RegisterComponent, { set: { template: '' } })
       .compileComponents();
 
-    fixture = TestBed.createComponent(RegisterComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    component = TestBed.createComponent(RegisterComponent).componentInstance;
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('starts with an empty and invalid form', () => {
+    expect(component.form.invalid).toBe(true);
   });
 });
