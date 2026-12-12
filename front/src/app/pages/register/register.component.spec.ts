@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { expect, jest } from '@jest/globals';
 import { AuthService } from '../../core/service/auth.service';
 import { RegisterComponent } from './register.component';
+import {of, throwError} from "rxjs";
 
 describe('RegisterComponent', () => {
   // Ces espions remplacent le service HTTP réel et le routeur pour isoler la logique d'inscription du composant.
@@ -55,5 +56,16 @@ describe('RegisterComponent', () => {
   it('requires a password', () => {
     component.form.controls.password.setValue('');
     expect(component.form.controls.password.hasError('required')).toBe(true);
+  });
+
+  it('accepts a complete profile with a valid email', () => {
+    component.form.setValue({
+      email: 'user@example.com',
+      firstName: 'Alexandre',
+      lastName: 'Martin',
+      password: 'secure-password',
+    });
+
+    expect(component.form.valid).toBe(true);
   });
 });
