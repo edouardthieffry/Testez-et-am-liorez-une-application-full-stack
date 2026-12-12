@@ -123,5 +123,21 @@ describe('FormComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['sessions']);
     expect(sessionApiService.update).not.toHaveBeenCalled();
   });
+  it('loads the existing session and initializes the form in update mode', () => {
+    router.url = '/sessions/update/42';
+    const fixture = TestBed.createComponent(FormComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    expect(component.onUpdate).toBe(true);
+    expect(route.snapshot.paramMap.get).toHaveBeenCalledWith('id');
+    expect(sessionApiService.detail).toHaveBeenCalledWith('42');
+    expect(component.sessionForm?.value).toEqual({
+      name: 'Morning yoga',
+      date: '2026-01-15',
+      teacher_id: 3,
+      description: 'A gentle class',
+    });
+  });
 
 });
