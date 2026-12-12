@@ -105,4 +105,23 @@ describe('FormComponent', () => {
 
     expect(component.sessionForm?.valid).toBe(true);
   });
+  it('creates a session and shows confirmation before navigating to the list', () => {
+    const sessionFormValue = {
+      name: 'Morning yoga',
+      date: '2026-01-15',
+      teacher_id: 3,
+      description: 'A gentle class',
+    };
+    component.sessionForm?.setValue(sessionFormValue);
+
+    component.submit();
+
+    expect(sessionApiService.create).toHaveBeenCalledWith(sessionFormValue);
+    expect(snackBar.open).toHaveBeenCalledWith('Session created !', 'Close', {
+      duration: 3000,
+    });
+    expect(router.navigate).toHaveBeenCalledWith(['sessions']);
+    expect(sessionApiService.update).not.toHaveBeenCalled();
+  });
+
 });
