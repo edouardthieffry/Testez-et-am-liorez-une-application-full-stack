@@ -35,11 +35,20 @@ export class DetailComponent implements OnInit {
 
   constructor() {
     this.sessionId = this.route.snapshot.paramMap.get('id')!;
-    this.isAdmin = this.sessionService.sessionInformation!.admin;
-    this.userId = this.sessionService.sessionInformation!.id.toString();
+    const user = this.sessionService.sessionInformation;
+    // Sans session, le composant reste dans un état sûr jusqu'au contrôle de ngOnInit.
+    this.isAdmin = user?.admin ?? false;
+    this.userId = user?.id.toString() ?? '';
   }
 
   ngOnInit(): void {
+    // Une route protégée peut être appelée directement : renvoyer vers Login
+    // évite de charger la session et d'accéder aux données d'un utilisateur absent.
+    if (!this.sessionService.sessionInformation) {
+      this.router.navigate(['login']);
+      return;
+    }
+
     this.fetchSession();
   }
 
