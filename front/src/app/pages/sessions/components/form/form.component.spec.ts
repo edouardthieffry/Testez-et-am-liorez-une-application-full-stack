@@ -1,59 +1,98 @@
-import { HttpClientModule } from '@angular/common/http';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import {  ReactiveFormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
-import { expect } from '@jest/globals';
-import { SessionService } from 'src/app/core/service/session.service';
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { expect, jest } from '@jest/globals';
+import { of } from 'rxjs';
+import { Session } from '../../../../core/models/session.interface';
 import { SessionApiService } from '../../../../core/service/session-api.service';
-
+import { SessionService } from '../../../../core/service/session.service';
+import { TeacherService } from '../../../../core/service/teacher.service';
 import { FormComponent } from './form.component';
 
 describe('FormComponent', () => {
-  let component: FormComponent;
-  let fixture: ComponentFixture<FormComponent>;
+  // Les espions remplacent les API, les enseignants, la session et la navigation.
+  const sessionService: { sessionInformation: { admin: boolean } } = {
+    sessionInformation: { admin: true },
+  };
+  const sessionApiService = {
+    detail: jest.fn(),
+    create: jest.fn(),
+    update: jest.fn(),
+  };
+  const teacherService = { all: jest.fn() };
+  const route = { snapshot: { paramMap: { get: jest.fn(() => '42') } } };
+  const router = { url: '/sessions/create', navigate: jest.fn() };
+  const snackBar = { open: jest.fn() };
 
-  const mockSessionService = {
-    sessionInformation: {
-      admin: true
-    }
-  }
+  let component: FormComponent;
+
+  const existingSession: Session = {
+    id: 42,
+    name: 'Morning yoga',
+    description: 'A gentle class',
+    date: new Date('2026-01-15T00:00:00.000Z'),
+    teacher_id: 3,
+    users: [],
+  };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    jest.clearAllMocks();
+    sessionService.sessionInformation = { admin: true };
+    router.url = '/sessions/create';
+    sessionApiService.detail.mockReturnValue(of(existingSession));
+    sessionApiService.create.mockReturnValue(of(existingSession));
+    sessionApiService.update.mockReturnValue(of(existingSession));
+    teacherService.all.mockReturnValue(of([]));
 
-      imports: [
-        FormComponent,
-        RouterTestingModule,
-        HttpClientModule,
-        MatCardModule,
-        MatIconModule,
-        MatFormFieldModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatSnackBarModule,
-        MatSelectModule,
-        BrowserAnimationsModule
-      ],
+    await TestBed.configureTestingModule({
+      imports: [FormComponent],
       providers: [
-        { provide: SessionService, useValue: mockSessionService },
-        SessionApiService
+        { provide: ActivatedRoute, useValue: route },
+        { provide: SessionService, useValue: sessionService },
+        { provide: SessionApiService, useValue: sessionApiService },
+        { provide: TeacherService, useValue: teacherService },
+        { provide: Router, useValue: router },
+        { provide: MatSnackBar, useValue: snackBar },
       ],
     })
+      // Cette suite cible la logique métier ; le rendu du formulaire est testé séparément.
+      .overrideComponent(FormComponent, {
+        set: {
+          template: '',
+          providers: [{ provide: MatSnackBar, useValue: snackBar }],
+        },
+      })
       .compileComponents();
 
-    fixture = TestBed.createComponent(FormComponent);
+    const fixture = TestBed.createComponent(FormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('initializes an empty form in create mode', () => {
+    expect(component.onUpdate).toBe(false);
+    expect(component.sessionForm?.value).toEqual({
+      name: '',
+      date: '',
+      teacher_id: '',
+      description: '',
+    });
+    expect(sessionApiService.detail).not.toHaveBeenCalled();
+  });
+
+  it('requires a session name', () => {
+    expect(component.sessionForm?.controls['name'].hasError('required')).toBe(true);
+  });
+
+  it('requires a session date', () => {
+    expect(component.sessionForm?.controls['date'].hasError('required')).toBe(true);
+  });
+
+  it('requires a teacher', () => {
+    expect(component.sessionForm?.controls['teacher_id'].hasError('required')).toBe(true);
+  });
+
+  it('requires a description', () => {
+    expect(component.sessionForm?.controls['description'].hasError('required')).toBe(true);
   });
 });
