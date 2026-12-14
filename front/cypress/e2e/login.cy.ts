@@ -1,6 +1,10 @@
+import { faker } from '@faker-js/faker'
+
 describe('Login', () => {
   // Chaque scénario démarre sur une page de connexion propre.
   beforeEach(() => {
+    // Garde des données pseudo-aléatoires reproductibles d'une exécution à l'autre.
+    faker.seed(42)
     cy.visit('/login')
   })
 
@@ -18,6 +22,12 @@ describe('Login', () => {
   })
 
   it('connecte l’utilisateur et l’envoie vers les sessions', () => {
+    // Faker évite de réutiliser des identifiants codés en dur dans le scénario.
+    const credentials = {
+      email: faker.internet.email(),
+      password: faker.internet.password({ length: 12 }),
+    }
+
     // Simule la réponse positive du serveur pour rendre le test indépendant
     // d'une API réelle et prévisible à chaque exécution.
     cy.intercept('POST', '/api/auth/login', {
@@ -36,21 +46,24 @@ describe('Login', () => {
     cy.intercept('GET', '/api/session', { body: [] }).as('sessions')
 
     // Saisit les identifiants puis déclenche explicitement la soumission.
-    cy.getByTestId('email-input').type('yoga@studio.com')
-    cy.getByTestId('password-input').type('test!1234')
+    cy.getByTestId('email-input').type(credentials.email)
+    cy.getByTestId('password-input').type(credentials.password)
     cy.getByTestId('login-submit').click()
 
     // Attend la requête et vérifie que le navigateur a envoyé les bonnes valeurs.
-    cy.wait('@login').its('request.body').should('deep.equal', {
-      email: 'yoga@studio.com',
-      password: 'test!1234',
-    })
+    cy.wait('@login').its('request.body').should('deep.equal', credentials)
 
     // Une réponse positive doit conduire à la page des sessions.
     cy.url().should('include', '/sessions')
   })
 
   it('affiche une erreur si l’API refuse la connexion', () => {
+    // Génère aussi les identifiants du cas d'échec avec Faker.
+    const credentials = {
+      email: faker.internet.email(),
+      password: faker.internet.password({ length: 12 }),
+    }
+
     // Simule un refus d'authentification renvoyé par le serveur.
     cy.intercept('POST', '/api/auth/login', {
       statusCode: 401,
@@ -58,8 +71,8 @@ describe('Login', () => {
     }).as('login')
 
     // Envoie des identifiants qui seront refusés par la réponse simulée.
-    cy.getByTestId('email-input').type('yoga@studio.com')
-    cy.getByTestId('password-input').type('mauvais-mot-de-passe')
+    cy.getByTestId('email-input').type(credentials.email)
+    cy.getByTestId('password-input').type(credentials.password)
     cy.getByTestId('login-submit').click()
 
     // Attend la réponse avant de vérifier l'affichage du message d'erreur
