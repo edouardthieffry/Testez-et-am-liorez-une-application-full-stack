@@ -41,3 +41,17 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite("visit", (originalFn, url, options) => { ... })
+
+declare namespace Cypress {
+  interface Chainable<Subject = any> {
+    /**
+     * Select a HTML element with data-cy attribut
+     * @example cy.getByTestId('submit-btn')
+     */
+    getByTestId(id: string): Chainable<JQuery<HTMLElement>>;
+  }
+}
+
+Cypress.Commands.add('getByTestId', (id: string) => {
+  return cy.get(`[data-cy=${id}]`);
+});
