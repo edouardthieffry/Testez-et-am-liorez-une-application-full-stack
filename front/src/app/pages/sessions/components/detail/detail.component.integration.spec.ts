@@ -132,4 +132,24 @@ describe('DetailComponent Integration tests', () => {
     expect(component.isParticipate).toBe(false);
   });
 
+  it('should DELETE session, notify via snackbar and navigate when admin clicks delete', () => {
+    createComponentWithSession(true);
+
+    const deleteButton = debugElement.query(
+      By.css('[data-testid="delete-button"]'),
+    );
+    deleteButton.nativeElement.click();
+
+    const deleteReq = httpTestingController.expectOne(sessionApiUrl);
+    expect(deleteReq.request.method).toBe('DELETE');
+    deleteReq.flush(null);
+
+    expect(mockMatSnackBar.open).toHaveBeenCalledWith(
+      'Session deleted !',
+      'Close',
+      { duration: 3000 },
+    );
+    expect(router.navigate).toHaveBeenCalledWith(['sessions']);
+  });
+
 });
