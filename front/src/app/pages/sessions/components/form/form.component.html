@@ -22,15 +22,15 @@
         >
           <mat-form-field appearance="outline" class="" fxFlex>
             <mat-label>Name</mat-label>
-            <input matInput formControlName="name" />
+            <input matInput formControlName="name" data-cy="session-name-input" />
           </mat-form-field>
           <mat-form-field appearance="outline" fxFlex>
             <mat-label>Date</mat-label>
-            <input matInput type="date" formControlName="date" />
+            <input matInput type="date" formControlName="date" data-cy="session-date-input" />
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Teacher</mat-label>
-            <mat-select ngDefaultControl formControlName="teacher_id">
+            <mat-select ngDefaultControl formControlName="teacher_id" data-cy="session-teacher-select">
               @for (teacher of teachers$ | async; track teacher.id) {
                 <mat-option [value]="teacher.id">
                   {{ teacher.firstName }} {{ teacher.lastName }}
@@ -44,6 +44,7 @@
               matInput
               rows="8"
               formControlName="description"
+              data-cy="session-description-input"
             ></textarea>
           </mat-form-field>
           <div fxLayout="row" fxLayoutAlign="center center">
@@ -51,6 +52,7 @@
               mat-raised-button
               color="primary"
               type="submit"
+              data-cy="session-save"
               [disabled]="sessionForm.invalid"
             >
               Save
