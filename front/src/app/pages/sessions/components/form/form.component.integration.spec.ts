@@ -41,9 +41,9 @@ describe('FormComponent Integration tests', () => {
 
   const mockTeachers: Teacher[] = [
     {
-      id: 1,
-      firstName: 'John',
-      lastName: 'Doe',
+      id: 3,
+      firstName: 'Alexandre',
+      lastName: 'Martin',
       createdAt: new Date(),
       updatedAt: new Date(),
     },
@@ -54,7 +54,7 @@ describe('FormComponent Integration tests', () => {
     name: 'New session',
     description: 'A great session',
     date: new Date('2026-01-01'),
-    teacher_id: 1,
+    teacher_id: 3,
     users: [],
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -164,7 +164,7 @@ describe('FormComponent Integration tests', () => {
       name: 'New session',
       description: 'A great session',
       date: '2026-01-01',
-      teacher_id: 1,
+      teacher_id: 3,
     };
 
     component.sessionForm?.setValue(newSessionData);
@@ -196,7 +196,7 @@ describe('FormComponent Integration tests', () => {
       name: 'New session',
       description: 'A great session',
       date: '2026-01-01',
-      teacher_id: 1,
+      teacher_id: 3,
     };
 
     component.sessionForm?.setValue(updatedSessionData);
