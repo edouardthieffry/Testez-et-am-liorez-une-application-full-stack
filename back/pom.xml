@@ -163,6 +163,13 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
+                        <configuration>
+                            <excludes>
+                                <exclude>com/openclassrooms/starterjwt/dto/*</exclude>
+                                <exclude>com/openclassrooms/starterjwt/payload/request/*</exclude>
+                                <exclude>com/openclassrooms/starterjwt/payload/response/*</exclude>
+                            </excludes>
+                        </configuration>
                     </execution>
 
                     <execution>
@@ -173,8 +180,13 @@
                         <configuration>
                             <rules>
                                 <rule>
-                                    <element>PACKAGE</element>
+                                    <element>CLASS</element>
                                     <limits>
+                                        <limit>
+                                            <counter>CLASS</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.8</minimum>
+                                        </limit>
                                         <limit>
                                             <counter>INSTRUCTION</counter>
                                             <value>COVEREDRATIO</value>
@@ -195,9 +207,16 @@
                                             <value>COVEREDRATIO</value>
                                             <minimum>0.8</minimum>
                                         </limit>
+                                        <limit>
+                                            <counter>COMPLEXITY</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.8</minimum>
+                                        </limit>
                                     </limits>
                                     <excludes>
-                                        <exclude>com/openclassrooms/starterjwt/dto/*</exclude>
+                                        <exclude>com.openclassrooms.starterjwt.dto.*</exclude>
+                                        <exclude>com.openclassrooms.starterjwt.payload.request.*</exclude>
+                                        <exclude>com.openclassrooms.starterjwt.payload.response.*</exclude>
                                     </excludes>
                                 </rule>
                             </rules>
