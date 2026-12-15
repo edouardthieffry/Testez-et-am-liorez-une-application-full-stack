@@ -54,6 +54,7 @@ class ApiIntegrationTest {
                 .content("{\"email\":\"" + EMAIL + "\",\"lastName\":\"Doe\",\"firstName\":\"Jane\",\"password\":\"" + PASSWORD + "\"}"));
     }
 
+    // Exerce l’API d’inscription avec un compte neuf puis avec le même courriel.
     @Test void registrationSucceedsAndDuplicateIsRejected() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"new@example.com\",\"lastName\":\"Doe\",\"firstName\":\"Jane\",\"password\":\"password123\"}"))
@@ -63,11 +64,13 @@ class ApiIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // Vérifie la validation HTTP des champs obligatoires de l’inscription.
     @Test void registrationRejectsMissingRequiredFields() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
     }
 
+    // Vérifie l’émission d’un JWT valide et le refus d’un mauvais mot de passe.
     @Test void loginReturnsTokenAndWrongPasswordIsRejected() throws Exception {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"" + EMAIL + "\",\"password\":\"" + PASSWORD + "\"}"))
@@ -78,15 +81,18 @@ class ApiIntegrationTest {
                 .andExpect(status().isUnauthorized());
     }
 
+    // Vérifie que la validation HTTP refuse une requête de connexion vide.
     @Test void loginRejectsMissingFields() throws Exception {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
     }
 
+    // Vérifie qu’une route protégée refuse une requête sans authentification.
     @Test void securedApiRejectsAnonymousRequest() throws Exception {
         mvc.perform(get("/api/session")).andExpect(status().isUnauthorized());
     }
 
+    // Vérifie la liste et le détail d’un enseignant avec un JWT valide.
     @Test void teacherListAndDetailsAreAvailableWithToken() throws Exception {
         Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Jane").setLastName("Doe"));
         String token = token();
@@ -96,6 +102,7 @@ class ApiIntegrationTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.firstName").value("Jane"));
     }
 
+    // Vérifie la liste des sessions et le statut 404 pour une session absente.
     @Test void sessionListAndMissingSessionUseServiceAndExceptionHandler() throws Exception {
         String token = token();
         mvc.perform(get("/api/session").header("Authorization", "Bearer " + token))
@@ -104,23 +111,27 @@ class ApiIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    // Vérifie la lecture du compte et l’absence du mot de passe dans la réponse API.
     @Test void accountDetailsAreReturnedForAuthenticatedUser() throws Exception {
         mvc.perform(get("/api/user/" + userRepository.findByEmail(EMAIL).orElseThrow().getId()).header("Authorization", "Bearer " + token()))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.email").value(EMAIL))
                 .andExpect(jsonPath("$.password").doesNotExist());
     }
 
+    // Vérifie le statut 404 lors de la lecture d’un compte inconnu.
     @Test void accountDetailsReturnNotFoundForUnknownUser() throws Exception {
         mvc.perform(get("/api/user/99999").header("Authorization", "Bearer " + token()))
                 .andExpect(status().isNotFound());
     }
 
+    // Vérifie que les identifiants utilisateur mal formés sont traduits en statut 400.
     @Test void malformedUserIdsReturnBadRequest() throws Exception {
         String auth = "Bearer " + token();
         mvc.perform(get("/api/user/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
         mvc.perform(delete("/api/user/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
     }
 
+    // Vérifie par l’API qu’un utilisateur authentifié peut supprimer son compte.
     @Test void authenticatedUserCanDeleteTheirOwnAccount() throws Exception {
         Long userId = userRepository.findByEmail(EMAIL).orElseThrow().getId();
         mvc.perform(delete("/api/user/" + userId).header("Authorization", "Bearer " + token()))
@@ -128,6 +139,7 @@ class ApiIntegrationTest {
         org.junit.jupiter.api.Assertions.assertFalse(userRepository.existsById(userId));
     }
 
+    // Vérifie qu’un utilisateur authentifié ne peut pas supprimer le compte d’un tiers.
     @Test void userCannotDeleteAnotherUsersAccount() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"other@example.com\",\"lastName\":\"Other\",\"firstName\":\"User\",\"password\":\"password123\"}"))
@@ -138,11 +150,13 @@ class ApiIntegrationTest {
         org.junit.jupiter.api.Assertions.assertTrue(userRepository.existsById(otherUserId));
     }
 
+    // Vérifie que la suppression d’un compte absent renvoie 404.
     @Test void deletingUnknownUserReturnsNotFound() throws Exception {
         mvc.perform(delete("/api/user/99999").header("Authorization", "Bearer " + token()))
                 .andExpect(status().isNotFound());
     }
 
+    // Vérifie la création persistée d’une session et les données renvoyées par l’API.
     @Test void sessionCreationPersistsAndReturnsTheSession() throws Exception {
         Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Jane").setLastName("Doe"));
         mvc.perform(post("/api/session").header("Authorization", "Bearer " + token())
@@ -152,12 +166,14 @@ class ApiIntegrationTest {
         org.junit.jupiter.api.Assertions.assertEquals(1, sessionRepository.count());
     }
 
+    // Vérifie la validation des champs obligatoires d’une création de session.
     @Test void sessionCreationRejectsMissingRequiredFields() throws Exception {
         mvc.perform(post("/api/session").header("Authorization", "Bearer " + token())
                         .contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
     }
 
+    // Vérifie que la modification API est enregistrée en base.
     @Test void sessionUpdatePersistsChanges() throws Exception {
         Session session = saveSession(List.of());
         mvc.perform(put("/api/session/" + session.getId()).header("Authorization", "Bearer " + token())
@@ -166,6 +182,7 @@ class ApiIntegrationTest {
         org.junit.jupiter.api.Assertions.assertEquals("Updated session", sessionRepository.findById(session.getId()).orElseThrow().getName());
     }
 
+    // Vérifie le 404 d’une session absente et le 400 d’un corps invalide.
     @Test void sessionUpdateRejectsMissingSessionAndInvalidFields() throws Exception {
         String auth = "Bearer " + token();
         Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Jane").setLastName("Doe"));
@@ -177,6 +194,7 @@ class ApiIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // Vérifie que les identifiants de session non numériques renvoient 400.
     @Test void malformedSessionIdsReturnBadRequest() throws Exception {
         String auth = "Bearer " + token();
         mvc.perform(get("/api/session/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
@@ -186,6 +204,7 @@ class ApiIntegrationTest {
         mvc.perform(delete("/api/session/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
     }
 
+    // Vérifie la suppression effective et le 404 pour un identifiant absent.
     @Test void sessionDeletionRemovesSessionAndMissingIdReturnsNotFound() throws Exception {
         Session session = saveSession(List.of());
         String auth = "Bearer " + token();
@@ -194,6 +213,7 @@ class ApiIntegrationTest {
         mvc.perform(delete("/api/session/99999").header("Authorization", auth)).andExpect(status().isNotFound());
     }
 
+    // Vérifie qu’une participation API ajoute le compte à la session en base.
     @Test void participationAddsAuthenticatedUserToSession() throws Exception {
         Session session = saveSession(List.of());
         User user = userRepository.findByEmail(EMAIL).orElseThrow();
@@ -204,12 +224,14 @@ class ApiIntegrationTest {
                 .stream().anyMatch(participant -> participant.getId().equals(user.getId())));
     }
 
+    // Vérifie qu’une inscription à une session absente renvoie 404.
     @Test void participationReturnsNotFoundForMissingSession() throws Exception {
         User user = userRepository.findByEmail(EMAIL).orElseThrow();
         mvc.perform(post("/api/session/99999/participate/" + user.getId()).header("Authorization", "Bearer " + token()))
                 .andExpect(status().isNotFound());
     }
 
+    // Vérifie qu’une inscription avec un compte absent renvoie 404.
     @Test void participationReturnsNotFoundForMissingUser() throws Exception {
         Session session = saveSession(List.of());
         mvc.perform(post("/api/session/" + session.getId() + "/participate/99999")
@@ -217,6 +239,7 @@ class ApiIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    // Vérifie que l’inscription répétée d’un participant renvoie 400.
     @Test void duplicateParticipationReturnsBadRequest() throws Exception {
         User user = userRepository.findByEmail(EMAIL).orElseThrow();
         Session session = saveSession(List.of(user));
@@ -225,6 +248,7 @@ class ApiIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // Vérifie que le retrait API supprime le participant de la relation en base.
     @Test void withdrawalRemovesParticipantFromSession() throws Exception {
         User user = userRepository.findByEmail(EMAIL).orElseThrow();
         Session session = saveSession(List.of(user));
@@ -234,6 +258,7 @@ class ApiIntegrationTest {
         org.junit.jupiter.api.Assertions.assertTrue(sessionRepository.findById(session.getId()).orElseThrow().getUsers().isEmpty());
     }
 
+    // Vérifie que le retrait d’un utilisateur non inscrit renvoie 400.
     @Test void withdrawalByNonParticipantReturnsBadRequest() throws Exception {
         Session session = saveSession(List.of());
         User user = userRepository.findByEmail(EMAIL).orElseThrow();

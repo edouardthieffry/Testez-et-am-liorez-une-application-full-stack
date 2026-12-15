@@ -31,6 +31,7 @@ class SessionMapperTest {
         ReflectionTestUtils.setField(mapper, "userService", userService);
     }
 
+    // Vérifie la conversion DTO vers entité avec enseignant et utilisateur retrouvés.
     @Test void toEntityResolvesTeacherAndKnownUsers() {
         Teacher teacher = new Teacher().setId(4L);
         User user = new User("jane@example.com", "Doe", "Jane", "hash", false).setId(7L);
@@ -46,6 +47,7 @@ class SessionMapperTest {
         assertEquals(List.of(user), result.getUsers());
     }
 
+    // Vérifie la conversion avec enseignant absent et liste d’utilisateurs nulle.
     @Test void toEntityLeavesTeacherNullAndUsesEmptyUsersForNullReferences() {
         SessionDto dto = dto(9L, null, null);
 
@@ -57,6 +59,7 @@ class SessionMapperTest {
         verifyNoInteractions(teacherService, userService);
     }
 
+    // Vérifie qu’un identifiant utilisateur introuvable produit une référence nulle.
     @Test void toEntityPreservesUnknownUserReferencesAsNull() {
         when(userService.findById(404L)).thenReturn(null);
 
@@ -66,6 +69,7 @@ class SessionMapperTest {
         assertNull(result.getUsers().get(0));
     }
 
+    // Vérifie la conversion entité vers DTO des identifiants de l’enseignant et des participants.
     @Test void toDtoMapsTeacherAndParticipantIds() {
         Teacher teacher = new Teacher().setId(4L);
         User first = new User("one@example.com", "One", "First", "hash", false).setId(7L);
@@ -81,6 +85,7 @@ class SessionMapperTest {
         assertEquals(List.of(7L, 8L), result.getUsers());
     }
 
+    // Vérifie la conversion vers DTO lorsque l’enseignant et la liste de participants sont absents.
     @Test void toDtoHandlesNullTeacherAndNullParticipants() {
         Session session = Session.builder().id(9L).name("Morning yoga").date(new Date(1234L))
                 .description("For everyone").users(null).build();
@@ -92,11 +97,13 @@ class SessionMapperTest {
         assertTrue(result.getUsers().isEmpty());
     }
 
+    // Vérifie que les conversions unitaires conservent une entrée nulle.
     @Test void mapperReturnsNullForNullEntitiesAndDtos() {
         assertNull(mapper.toEntity((SessionDto) null));
         assertNull(mapper.toDto((Session) null));
     }
 
+    // Vérifie les conversions de listes ainsi que le traitement d’une liste nulle.
     @Test void mapperConvertsListsAndReturnsNullForNullLists() {
         SessionDto dto = dto(9L, null, List.of());
         Session session = Session.builder().id(10L).name("Evening yoga").users(List.of()).build();

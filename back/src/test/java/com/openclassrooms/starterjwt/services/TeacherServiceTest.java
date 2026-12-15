@@ -31,12 +31,14 @@ class TeacherServiceTest {
 
 
 
+    // Vérifie que le service renvoie la liste fournie par le dépôt.
     @Test void findAllReturnsRepositoryResults() {
         List<Teacher> teachers = List.of(new Teacher());
         when(repository.findAll()).thenReturn(teachers);
         assertSame(teachers, service.findAll());
     }
 
+    // Vérifie la recherche nullable pour un enseignant trouvé ou absent.
     @Test void findByIdReturnsTeacherOrNull() {
         Teacher teacher = new Teacher();
         when(repository.findById(1L)).thenReturn(Optional.of(teacher));
@@ -45,6 +47,7 @@ class TeacherServiceTest {
         assertNull(service.findById(2L));
     }
 
+    // Vérifie que la recherche stricte signale un enseignant absent.
     @Test void getByIdThrowsWhenMissing() {
         when(repository.findById(1L)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class, () -> service.getById(1L));

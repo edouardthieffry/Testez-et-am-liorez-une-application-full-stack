@@ -69,6 +69,7 @@ class SessionServiceTest {
 
 
 
+    // Vérifie les opérations nominales de création, de liste et de lecture d’une session.
     @Test void createFindAndGetSession() {
         when(repository.save(session)).thenReturn(session);
         when(repository.findAll()).thenReturn(List.of(session));
@@ -78,17 +79,20 @@ class SessionServiceTest {
         assertSame(session, service.getById(10L));
     }
 
+    // Vérifie que la lecture d’une session inconnue déclenche NotFoundException.
     @Test void getByIdThrowsWhenMissing() {
         when(repository.findById(10L)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class, () -> service.getById(10L));
     }
 
+    // Vérifie que la suppression charge d’abord la session puis la retire du dépôt.
     @Test void deleteLoadsAndDeletesSession() {
         when(repository.findById(10L)).thenReturn(Optional.of(session));
         service.delete(10L);
         verify(repository).delete(session);
     }
 
+    // Vérifie que la modification conserve l’identifiant fourni dans l’URL.
     @Test void updateUsesRequestedId() {
         Session replacement = Session.builder().name("Changed").build();
         when(repository.findById(10L)).thenReturn(Optional.of(session));
@@ -97,6 +101,7 @@ class SessionServiceTest {
         assertEquals(10L, replacement.getId());
     }
 
+    // Vérifie qu’un utilisateur absent de la liste peut s’inscrire à la session.
     @Test void participateAddsUserAndSaves() {
         when(repository.findById(10L)).thenReturn(Optional.of(session));
         when(userRepository.findById(3L)).thenReturn(Optional.of(user));
@@ -105,6 +110,7 @@ class SessionServiceTest {
         verify(repository).save(session);
     }
 
+    // Vérifie les deux ressources manquantes nécessaires à une participation.
     @Test void participateFailsForMissingSessionOrUser() {
         when(repository.findById(10L)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class, () -> service.participate(10L, 3L));
@@ -113,6 +119,7 @@ class SessionServiceTest {
         assertThrows(NotFoundException.class, () -> service.participate(10L, 3L));
     }
 
+    // Vérifie qu’une seconde inscription du même utilisateur est refusée.
     @Test void participateRejectsDuplicate() {
         session.getUsers().add(user);
         when(repository.findById(10L)).thenReturn(Optional.of(session));
@@ -121,6 +128,7 @@ class SessionServiceTest {
         verify(repository, never()).save(any());
     }
 
+    // Vérifie qu’un participant inscrit peut quitter la session.
     @Test void leaveRemovesParticipantAndSaves() {
         session.getUsers().add(user);
         when(repository.findById(10L)).thenReturn(Optional.of(session));
@@ -129,6 +137,7 @@ class SessionServiceTest {
         verify(repository).save(session);
     }
 
+    // Vérifie le refus du retrait quand la session manque ou que l’utilisateur ne participe pas.
     @Test void leaveFailsWhenSessionMissingOrUserNotParticipating() {
         when(repository.findById(10L)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class, () -> service.noLongerParticipate(10L, 3L));

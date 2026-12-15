@@ -69,6 +69,7 @@ class AuthTokenFilterCoverageTest {
 
 
 
+    // Vérifie que le filtre poursuit la chaîne quand aucun en-tête Authorization n’est fourni.
     @Test void continuesWithoutAuthorizationHeader() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest();
         MockHttpServletResponse response = new MockHttpServletResponse();
@@ -79,6 +80,7 @@ class AuthTokenFilterCoverageTest {
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
+    // Vérifie qu’un schéma d’authentification autre que Bearer est ignoré.
     @Test void ignoresAuthorizationHeaderThatIsNotBearer() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.addHeader("Authorization", "Basic credentials");
@@ -89,6 +91,7 @@ class AuthTokenFilterCoverageTest {
         verifyNoInteractions(jwtUtils, userDetailsService);
     }
 
+    // Vérifie qu’un JWT invalide ne crée pas d’authentification et que la chaîne continue.
     @Test void continuesWithoutAuthenticationWhenTokenIsInvalid() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.addHeader("Authorization", "Bearer invalid");
@@ -102,6 +105,7 @@ class AuthTokenFilterCoverageTest {
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
+    // Vérifie qu’un JWT valide charge l’utilisateur et remplit le contexte de sécurité.
     @Test void validTokenPopulatesSecurityContextAndContinuesChain() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.addHeader("Authorization", "Bearer valid");
@@ -116,6 +120,7 @@ class AuthTokenFilterCoverageTest {
         verify(chain).doFilter(request, response);
     }
 
+    // Vérifie qu’une erreur de chargement utilisateur n’interrompt pas la chaîne du filtre.
     @Test void userLookupFailureIsCaughtAndFilterChainContinues() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.addHeader("Authorization", "Bearer valid");

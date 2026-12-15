@@ -21,6 +21,7 @@ class ModelCoverageTest {
 
 
 
+    // Vérifie le builder, les constructeurs, accesseurs et mutateurs Lombok de User.
     @Test void userBuilderConstructorsAndAccessorsCoverProperties() {
         LocalDateTime timestamp = LocalDateTime.now();
         User.UserBuilder builder = User.builder().id(1L).email("one@example.com").lastName("One")
@@ -53,6 +54,7 @@ class ModelCoverageTest {
         assertNotNull(new User(3L, "all@example.com", "All", "Args", "hash", true, timestamp, timestamp));
     }
 
+    // Vérifie les cas courants d’égalité User selon l’objet et son identifiant.
     @Test void userEqualityCoversSameNullDifferentTypeAndIds() {
         User first = new User("one@example.com", "One", "First", "hash", false).setId(1L);
         User sameId = new User("two@example.com", "Two", "Second", "different", true).setId(1L);
@@ -66,6 +68,7 @@ class ModelCoverageTest {
         assertEquals(first.hashCode(), sameId.hashCode());
     }
 
+    // Vérifie le builder, les constructeurs, accesseurs et mutateurs Lombok de Teacher.
     @Test void teacherBuilderConstructorsAndAccessorsCoverProperties() {
         LocalDateTime timestamp = LocalDateTime.now();
         Teacher.TeacherBuilder builder = Teacher.builder().id(1L).firstName("Jane").lastName("Doe")
@@ -90,6 +93,7 @@ class ModelCoverageTest {
         assertNotNull(new Teacher(3L, "All", "Args", timestamp, timestamp));
     }
 
+    // Vérifie les cas courants d’égalité Teacher selon l’objet et son identifiant.
     @Test void teacherEqualityCoversSameNullDifferentTypeAndIds() {
         Teacher first = new Teacher().setId(1L).setFirstName("Jane").setLastName("Doe");
         Teacher sameId = new Teacher().setId(1L).setFirstName("Other").setLastName("Name");
@@ -103,6 +107,7 @@ class ModelCoverageTest {
         assertEquals(first.hashCode(), sameId.hashCode());
     }
 
+    // Vérifie le builder, les constructeurs, accesseurs et mutateurs Lombok de Session.
     @Test void sessionBuilderConstructorsAndAccessorsCoverProperties() {
         LocalDateTime timestamp = LocalDateTime.now();
         Date date = new Date(1234L);
@@ -137,6 +142,7 @@ class ModelCoverageTest {
         assertNotNull(new Session(3L, "All args", date, "Description", teacher, users, timestamp, timestamp));
     }
 
+    // Vérifie les cas courants d’égalité Session selon l’objet et son identifiant.
     @Test void sessionEqualityCoversSameNullDifferentTypeAndIds() {
         Session first = Session.builder().id(1L).name("First").build();
         Session sameId = Session.builder().id(1L).name("Other").build();
@@ -170,6 +176,7 @@ class ModelCoverageTest {
         @Override protected boolean canEqual(Object other) { return false; }
     }
 
+    // Vérifie les contrôles Lombok qui rejettent les champs User annotés NonNull.
     @Test void userRejectsNullRequiredFieldsInSettersBuilderAndConstructors() {
         User user = new User("user@example.com", "User", "Test", "hash", false);
         assertThrows(NullPointerException.class, () -> user.setEmail(null));
@@ -190,6 +197,7 @@ class ModelCoverageTest {
         assertThrows(NullPointerException.class, () -> new User(1L, "mail@example.com", "Last", "First", null, false, null, null));
     }
 
+    // Couvre l’égalité User quand les identifiants sont nuls ou que canEqual refuse la comparaison.
     @Test void userEqualityHandlesNullIdsAndCanEqualFailure() {
         User nullId = new User("one@example.com", "One", "First", "hash", false);
         User anotherNullId = new User("two@example.com", "Two", "Second", "different", true);
@@ -202,6 +210,7 @@ class ModelCoverageTest {
         assertEquals(nullId.hashCode(), anotherNullId.hashCode());
     }
 
+    // Couvre l’égalité Teacher avec identifiants nuls et comparaison canEqual refusée.
     @Test void teacherEqualityHandlesNullIdsAndCanEqualFailure() {
         Teacher nullId = new Teacher().setFirstName("First");
         Teacher anotherNullId = new Teacher().setFirstName("Second");
@@ -214,6 +223,7 @@ class ModelCoverageTest {
         assertEquals(nullId.hashCode(), anotherNullId.hashCode());
     }
 
+    // Couvre l’égalité Session avec identifiants nuls et comparaison canEqual refusée.
     @Test void sessionEqualityHandlesNullIdsAndCanEqualFailure() {
         Session nullId = Session.builder().name("First").build();
         Session anotherNullId = Session.builder().name("Second").build();

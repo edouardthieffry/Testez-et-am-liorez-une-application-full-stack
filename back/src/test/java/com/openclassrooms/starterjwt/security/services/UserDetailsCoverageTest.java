@@ -25,6 +25,7 @@ class UserDetailsCoverageTest {
 
 
 
+    // Vérifie le chargement et le transfert des champs User vers UserDetailsImpl.
     @Test void detailsServiceMapsExistingUserFields() {
         User user = new User("jane@example.com", "Doe", "Jane", "hash", true).setId(7L);
         when(repository.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
@@ -39,6 +40,7 @@ class UserDetailsCoverageTest {
         assertTrue(details.getAuthorities().isEmpty());
     }
 
+    // Vérifie que l’authentification échoue explicitement pour un courriel inconnu.
     @Test void detailsServiceThrowsWhenEmailDoesNotExist() {
         when(repository.findByEmail("missing@example.com")).thenReturn(Optional.empty());
 
@@ -46,6 +48,7 @@ class UserDetailsCoverageTest {
                 () -> new UserDetailsServiceImpl(repository).loadUserByUsername("missing@example.com"));
     }
 
+    // Vérifie l’égalité, le rôle admin et les indicateurs de compte Spring Security.
     @Test void detailsObjectCoversEqualityAdminAndAccountFlags() {
         UserDetailsImpl first = UserDetailsImpl.builder().id(1L).username("one@example.com").firstName("One")
                 .lastName("User").admin(true).password("hash").build();
@@ -64,6 +67,7 @@ class UserDetailsCoverageTest {
         assertTrue(first.isEnabled());
     }
 
+    // Vérifie le champ admin et la représentation générée du builder.
     @Test void detailsBuilderCoversAdminAndGeneratedToString() {
         UserDetailsImpl.UserDetailsImplBuilder builder = UserDetailsImpl.builder()
                 .id(3L).username("admin@example.com").firstName("Admin").lastName("User").admin(false).password("hash");

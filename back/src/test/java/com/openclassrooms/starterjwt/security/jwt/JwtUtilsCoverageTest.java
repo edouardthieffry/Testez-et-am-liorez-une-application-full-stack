@@ -34,6 +34,7 @@ class JwtUtilsCoverageTest {
 
 
 
+    // Vérifie la génération, la validation et la lecture du sujet d’un JWT valide.
     @Test void generatesValidTokenAndReadsUsername() {
         UserDetailsImpl principal = UserDetailsImpl.builder().id(1L).username("jane@example.com").admin(false).build();
         UsernamePasswordAuthenticationToken authentication = UsernamePasswordAuthenticationToken.authenticated(
@@ -45,6 +46,7 @@ class JwtUtilsCoverageTest {
         assertEquals("jane@example.com", jwtUtils.getUserNameFromJwtToken(token));
     }
 
+    // Vérifie qu’une signature créée avec une autre clé est rejetée.
     @Test void rejectsTokenSignedWithDifferentKey() {
         String token = Jwts.builder().setSubject("jane@example.com")
                 .signWith(SignatureAlgorithm.HS512, "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ9876543210abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -53,10 +55,12 @@ class JwtUtilsCoverageTest {
         assertFalse(jwtUtils.validateJwtToken(token));
     }
 
+    // Vérifie le refus d’une chaîne qui n’a pas le format JWT compact.
     @Test void rejectsMalformedToken() {
         assertFalse(jwtUtils.validateJwtToken("not-a-jwt"));
     }
 
+    // Vérifie le refus d’un jeton dont la date d’expiration est passée.
     @Test void rejectsExpiredToken() {
         String token = Jwts.builder().setSubject("jane@example.com").setExpiration(new Date(1L))
                 .signWith(SignatureAlgorithm.HS512, SECRET).compact();
@@ -64,12 +68,14 @@ class JwtUtilsCoverageTest {
         assertFalse(jwtUtils.validateJwtToken(token));
     }
 
+    // Vérifie le refus d’un jeton non signé utilisant alg=none.
     @Test void rejectsUnsupportedUnsecuredToken() {
         String unsecuredToken = "eyJhbGciOiJub25lIn0.eyJzdWIiOiJqYW5lQGV4YW1wbGUuY29tIn0.";
 
         assertFalse(jwtUtils.validateJwtToken(unsecuredToken));
     }
 
+    // Vérifie le refus d’un jeton vide.
     @Test void rejectsEmptyToken() {
         assertFalse(jwtUtils.validateJwtToken(""));
     }

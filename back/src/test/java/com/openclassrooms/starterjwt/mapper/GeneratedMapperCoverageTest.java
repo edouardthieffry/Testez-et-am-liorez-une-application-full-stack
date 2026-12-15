@@ -16,6 +16,7 @@ class GeneratedMapperCoverageTest {
 
 
 
+    // Vérifie les conversions MapStruct Teacher dans les deux sens, en liste et avec entrées nulles.
     @Test void teacherMapperCoversEntityDtoAndListConversions() {
         TeacherMapperImpl mapper = new TeacherMapperImpl();
         LocalDateTime timestamp = LocalDateTime.now();
@@ -41,6 +42,7 @@ class GeneratedMapperCoverageTest {
         assertNull(mapper.toDto((List<Teacher>) null));
     }
 
+    // Vérifie les conversions MapStruct User dans les deux sens, en liste et avec entrées nulles.
     @Test void userMapperCoversEntityDtoAndListConversions() {
         UserMapperImpl mapper = new UserMapperImpl();
         LocalDateTime timestamp = LocalDateTime.now();
