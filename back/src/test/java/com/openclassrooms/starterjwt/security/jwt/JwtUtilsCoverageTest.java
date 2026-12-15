@@ -33,4 +33,15 @@ class JwtUtilsCoverageTest {
 
 
 
+
+    @Test void generatesValidTokenAndReadsUsername() {
+        UserDetailsImpl principal = UserDetailsImpl.builder().id(1L).username("jane@example.com").admin(false).build();
+        UsernamePasswordAuthenticationToken authentication = UsernamePasswordAuthenticationToken.authenticated(
+                principal, null, principal.getAuthorities());
+
+        String token = jwtUtils.generateJwtToken(authentication);
+
+        assertTrue(jwtUtils.validateJwtToken(token));
+        assertEquals("jane@example.com", jwtUtils.getUserNameFromJwtToken(token));
+    }
 }
