@@ -101,4 +101,18 @@ class AuthTokenFilterCoverageTest {
         verify(jwtUtils, never()).getUserNameFromJwtToken(anyString());
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
+
+    @Test void validTokenPopulatesSecurityContextAndContinuesChain() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Bearer valid");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+        UserDetailsImpl details = UserDetailsImpl.builder().id(1L).username("jane@example.com").admin(false).build();
+        when(jwtUtils.validateJwtToken("valid")).thenReturn(true);
+        when(jwtUtils.getUserNameFromJwtToken("valid")).thenReturn("jane@example.com");
+        when(userDetailsService.loadUserByUsername("jane@example.com")).thenReturn(details);
+        filter.doFilterInternal(request, response, chain);
+        assertSame(details, SecurityContextHolder.getContext().getAuthentication().getPrincipal());
+        verify(chain).doFilter(request, response);
+    }
 }
