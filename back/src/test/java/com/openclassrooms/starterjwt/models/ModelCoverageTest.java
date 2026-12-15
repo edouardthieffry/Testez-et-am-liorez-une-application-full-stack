@@ -213,4 +213,16 @@ class ModelCoverageTest {
         assertNotEquals(nullId, null);
         assertEquals(nullId.hashCode(), anotherNullId.hashCode());
     }
+
+    @Test void sessionEqualityHandlesNullIdsAndCanEqualFailure() {
+        Session nullId = Session.builder().name("First").build();
+        Session anotherNullId = Session.builder().name("Second").build();
+        Session nonNullId = Session.builder().id(3L).build();
+        assertEquals(nullId, anotherNullId);
+        assertNotEquals(nullId, nonNullId);
+        assertNotEquals(nonNullId, nullId);
+        assertNotEquals(nullId, new NonEqualSession());
+        assertNotEquals(nullId, null);
+        assertEquals(nullId.hashCode(), anotherNullId.hashCode());
+    }
 }
