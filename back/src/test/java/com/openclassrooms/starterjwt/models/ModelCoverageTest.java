@@ -20,4 +20,36 @@ class ModelCoverageTest {
 
 
 
+
+    @Test void userBuilderConstructorsAndAccessorsCoverProperties() {
+        LocalDateTime timestamp = LocalDateTime.now();
+        User.UserBuilder builder = User.builder().id(1L).email("one@example.com").lastName("One")
+                .firstName("First").password("hash").admin(true).createdAt(timestamp).updatedAt(timestamp);
+        assertNotNull(builder.toString());
+        User user = builder.build();
+        assertEquals(1L, user.getId());
+        assertEquals("one@example.com", user.getEmail());
+        assertEquals("One", user.getLastName());
+        assertEquals("First", user.getFirstName());
+        assertEquals("hash", user.getPassword());
+        assertTrue(user.isAdmin());
+        assertEquals(timestamp, user.getCreatedAt());
+        assertEquals(timestamp, user.getUpdatedAt());
+        assertNotNull(user.toString());
+
+        user.setId(2L).setEmail("two@example.com").setLastName("Two").setFirstName("Second")
+                .setPassword("new-hash").setAdmin(false).setCreatedAt(null).setUpdatedAt(null);
+        assertEquals(2L, user.getId());
+        assertEquals("two@example.com", user.getEmail());
+        assertEquals("Two", user.getLastName());
+        assertEquals("Second", user.getFirstName());
+        assertEquals("new-hash", user.getPassword());
+        assertFalse(user.isAdmin());
+        assertNull(user.getCreatedAt());
+        assertNull(user.getUpdatedAt());
+
+        assertNotNull(new User());
+        assertNotNull(new User("required@example.com", "Required", "Args", "hash", false));
+        assertNotNull(new User(3L, "all@example.com", "All", "Args", "hash", true, timestamp, timestamp));
+    }
 }
