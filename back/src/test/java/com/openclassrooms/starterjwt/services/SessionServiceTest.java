@@ -96,4 +96,12 @@ class SessionServiceTest {
         assertSame(replacement, service.update(10L, replacement));
         assertEquals(10L, replacement.getId());
     }
+
+    @Test void participateAddsUserAndSaves() {
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        when(userRepository.findById(3L)).thenReturn(Optional.of(user));
+        service.participate(10L, 3L);
+        assertEquals(List.of(user), session.getUsers());
+        verify(repository).save(session);
+    }
 }
