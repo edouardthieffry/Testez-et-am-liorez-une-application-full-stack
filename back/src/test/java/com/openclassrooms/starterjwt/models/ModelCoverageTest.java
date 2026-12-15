@@ -201,4 +201,16 @@ class ModelCoverageTest {
         assertNotEquals(nullId, null);
         assertEquals(nullId.hashCode(), anotherNullId.hashCode());
     }
+
+    @Test void teacherEqualityHandlesNullIdsAndCanEqualFailure() {
+        Teacher nullId = new Teacher().setFirstName("First");
+        Teacher anotherNullId = new Teacher().setFirstName("Second");
+        Teacher nonNullId = new Teacher().setId(3L);
+        assertEquals(nullId, anotherNullId);
+        assertNotEquals(nullId, nonNullId);
+        assertNotEquals(nonNullId, nullId);
+        assertNotEquals(nullId, new NonEqualTeacher());
+        assertNotEquals(nullId, null);
+        assertEquals(nullId.hashCode(), anotherNullId.hashCode());
+    }
 }
