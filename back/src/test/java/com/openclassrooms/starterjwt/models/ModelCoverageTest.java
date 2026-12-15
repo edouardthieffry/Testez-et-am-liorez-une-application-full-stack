@@ -169,4 +169,24 @@ class ModelCoverageTest {
     private static class NonEqualSession extends Session {
         @Override protected boolean canEqual(Object other) { return false; }
     }
+
+    @Test void userRejectsNullRequiredFieldsInSettersBuilderAndConstructors() {
+        User user = new User("user@example.com", "User", "Test", "hash", false);
+        assertThrows(NullPointerException.class, () -> user.setEmail(null));
+        assertThrows(NullPointerException.class, () -> user.setLastName(null));
+        assertThrows(NullPointerException.class, () -> user.setFirstName(null));
+        assertThrows(NullPointerException.class, () -> user.setPassword(null));
+        assertThrows(NullPointerException.class, () -> User.builder().email(null));
+        assertThrows(NullPointerException.class, () -> User.builder().lastName(null));
+        assertThrows(NullPointerException.class, () -> User.builder().firstName(null));
+        assertThrows(NullPointerException.class, () -> User.builder().password(null));
+        assertThrows(NullPointerException.class, () -> new User(null, "Last", "First", "hash", false));
+        assertThrows(NullPointerException.class, () -> new User("mail@example.com", null, "First", "hash", false));
+        assertThrows(NullPointerException.class, () -> new User("mail@example.com", "Last", null, "hash", false));
+        assertThrows(NullPointerException.class, () -> new User("mail@example.com", "Last", "First", null, false));
+        assertThrows(NullPointerException.class, () -> new User(1L, null, "Last", "First", "hash", false, null, null));
+        assertThrows(NullPointerException.class, () -> new User(1L, "mail@example.com", null, "First", "hash", false, null, null));
+        assertThrows(NullPointerException.class, () -> new User(1L, "mail@example.com", "Last", null, "hash", false, null, null));
+        assertThrows(NullPointerException.class, () -> new User(1L, "mail@example.com", "Last", "First", null, false, null, null));
+    }
 }
