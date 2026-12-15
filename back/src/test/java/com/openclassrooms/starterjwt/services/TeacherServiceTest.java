@@ -30,4 +30,10 @@ class TeacherServiceTest {
 
 
 
+
+    @Test void findAllReturnsRepositoryResults() {
+        List<Teacher> teachers = List.of(new Teacher());
+        when(repository.findAll()).thenReturn(teachers);
+        assertSame(teachers, service.findAll());
+    }
 }
