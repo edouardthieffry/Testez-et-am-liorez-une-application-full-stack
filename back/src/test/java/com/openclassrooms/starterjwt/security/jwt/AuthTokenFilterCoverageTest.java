@@ -115,4 +115,17 @@ class AuthTokenFilterCoverageTest {
         assertSame(details, SecurityContextHolder.getContext().getAuthentication().getPrincipal());
         verify(chain).doFilter(request, response);
     }
+
+    @Test void userLookupFailureIsCaughtAndFilterChainContinues() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Bearer valid");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+        when(jwtUtils.validateJwtToken("valid")).thenReturn(true);
+        when(jwtUtils.getUserNameFromJwtToken("valid")).thenReturn("missing@example.com");
+        when(userDetailsService.loadUserByUsername("missing@example.com")).thenThrow(new IllegalStateException("missing user"));
+        filter.doFilterInternal(request, response, chain);
+        verify(chain).doFilter(request, response);
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
 }
