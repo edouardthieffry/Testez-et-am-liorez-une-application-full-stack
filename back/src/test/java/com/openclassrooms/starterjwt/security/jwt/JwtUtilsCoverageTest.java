@@ -56,4 +56,11 @@ class JwtUtilsCoverageTest {
     @Test void rejectsMalformedToken() {
         assertFalse(jwtUtils.validateJwtToken("not-a-jwt"));
     }
+
+    @Test void rejectsExpiredToken() {
+        String token = Jwts.builder().setSubject("jane@example.com").setExpiration(new Date(1L))
+                .signWith(SignatureAlgorithm.HS512, SECRET).compact();
+
+        assertFalse(jwtUtils.validateJwtToken(token));
+    }
 }
