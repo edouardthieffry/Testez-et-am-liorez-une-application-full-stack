@@ -128,4 +128,11 @@ class SessionServiceTest {
         assertTrue(session.getUsers().isEmpty());
         verify(repository).save(session);
     }
+
+    @Test void leaveFailsWhenSessionMissingOrUserNotParticipating() {
+        when(repository.findById(10L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -> service.noLongerParticipate(10L, 3L));
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        assertThrows(BadRequestException.class, () -> service.noLongerParticipate(10L, 3L));
+    }
 }
