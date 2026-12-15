@@ -120,4 +120,12 @@ class SessionServiceTest {
         assertThrows(BadRequestException.class, () -> service.participate(10L, 3L));
         verify(repository, never()).save(any());
     }
+
+    @Test void leaveRemovesParticipantAndSaves() {
+        session.getUsers().add(user);
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        service.noLongerParticipate(10L, 3L);
+        assertTrue(session.getUsers().isEmpty());
+        verify(repository).save(session);
+    }
 }
