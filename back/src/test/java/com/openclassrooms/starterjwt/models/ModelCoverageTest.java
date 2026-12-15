@@ -52,4 +52,17 @@ class ModelCoverageTest {
         assertNotNull(new User("required@example.com", "Required", "Args", "hash", false));
         assertNotNull(new User(3L, "all@example.com", "All", "Args", "hash", true, timestamp, timestamp));
     }
+
+    @Test void userEqualityCoversSameNullDifferentTypeAndIds() {
+        User first = new User("one@example.com", "One", "First", "hash", false).setId(1L);
+        User sameId = new User("two@example.com", "Two", "Second", "different", true).setId(1L);
+        User differentId = new User("one@example.com", "One", "First", "hash", false).setId(2L);
+
+        assertEquals(first, first);
+        assertEquals(first, sameId);
+        assertNotEquals(first, differentId);
+        assertNotEquals(first, null);
+        assertNotEquals(first, new Object());
+        assertEquals(first.hashCode(), sameId.hashCode());
+    }
 }
