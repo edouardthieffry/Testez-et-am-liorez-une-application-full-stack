@@ -45,4 +45,22 @@ class UserDetailsCoverageTest {
         assertThrows(UsernameNotFoundException.class,
                 () -> new UserDetailsServiceImpl(repository).loadUserByUsername("missing@example.com"));
     }
+
+    @Test void detailsObjectCoversEqualityAdminAndAccountFlags() {
+        UserDetailsImpl first = UserDetailsImpl.builder().id(1L).username("one@example.com").firstName("One")
+                .lastName("User").admin(true).password("hash").build();
+        UserDetailsImpl sameId = UserDetailsImpl.builder().id(1L).username("other@example.com").admin(false).build();
+        UserDetailsImpl differentId = UserDetailsImpl.builder().id(2L).username("one@example.com").build();
+
+        assertTrue(first.equals(first));
+        assertTrue(first.equals(sameId));
+        assertFalse(first.equals(differentId));
+        assertFalse(first.equals(null));
+        assertFalse(first.equals("not user details"));
+        assertTrue(first.getAdmin());
+        assertTrue(first.isAccountNonExpired());
+        assertTrue(first.isAccountNonLocked());
+        assertTrue(first.isCredentialsNonExpired());
+        assertTrue(first.isEnabled());
+    }
 }
