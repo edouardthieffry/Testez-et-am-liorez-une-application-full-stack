@@ -58,4 +58,11 @@ class UserServiceTest {
         verifyNoInteractions(encoder);
         verify(repository, never()).save(any());
     }
+
+    @Test void isAdminReturnsStoredRoleOrFalseForUnknownEmail() {
+        when(repository.findByEmail("admin@b.c")).thenReturn(Optional.of(new User("admin@b.c", "A", "A", "pw", true)));
+        when(repository.findByEmail("none@b.c")).thenReturn(Optional.empty());
+        assertTrue(service.isAdmin("admin@b.c"));
+        assertFalse(service.isAdmin("none@b.c"));
+    }
 }
