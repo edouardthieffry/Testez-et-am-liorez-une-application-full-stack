@@ -63,4 +63,12 @@ class UserDetailsCoverageTest {
         assertTrue(first.isCredentialsNonExpired());
         assertTrue(first.isEnabled());
     }
+
+    @Test void detailsBuilderCoversAdminAndGeneratedToString() {
+        UserDetailsImpl.UserDetailsImplBuilder builder = UserDetailsImpl.builder()
+                .id(3L).username("admin@example.com").firstName("Admin").lastName("User").admin(false).password("hash");
+
+        assertNotNull(builder.toString());
+        assertFalse(builder.build().getAdmin());
+    }
 }
