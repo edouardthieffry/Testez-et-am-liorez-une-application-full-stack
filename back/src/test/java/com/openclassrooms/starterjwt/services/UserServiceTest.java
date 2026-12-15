@@ -65,4 +65,12 @@ class UserServiceTest {
         assertTrue(service.isAdmin("admin@b.c"));
         assertFalse(service.isAdmin("none@b.c"));
     }
+
+    @Test void deleteRequiresMatchingAuthenticatedEmail() {
+        User user = new User("a@b.c", "Doe", "Jane", "pw", false);
+        when(repository.findById(1L)).thenReturn(Optional.of(user));
+        service.deleteUser(1L, "a@b.c");
+        verify(repository).delete(user);
+        assertThrows(UnauthorizedException.class, () -> service.deleteUser(1L, "other@b.c"));
+    }
 }
