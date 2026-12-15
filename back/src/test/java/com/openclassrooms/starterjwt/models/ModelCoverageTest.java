@@ -136,4 +136,17 @@ class ModelCoverageTest {
         assertNotNull(new Session());
         assertNotNull(new Session(3L, "All args", date, "Description", teacher, users, timestamp, timestamp));
     }
+
+    @Test void sessionEqualityCoversSameNullDifferentTypeAndIds() {
+        Session first = Session.builder().id(1L).name("First").build();
+        Session sameId = Session.builder().id(1L).name("Other").build();
+        Session differentId = Session.builder().id(2L).name("First").build();
+
+        assertEquals(first, first);
+        assertEquals(first, sameId);
+        assertNotEquals(first, differentId);
+        assertNotEquals(first, null);
+        assertNotEquals(first, new Object());
+        assertEquals(first.hashCode(), sameId.hashCode());
+    }
 }
