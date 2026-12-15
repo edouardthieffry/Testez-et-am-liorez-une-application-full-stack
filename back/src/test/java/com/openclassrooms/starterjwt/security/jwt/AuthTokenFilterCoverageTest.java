@@ -78,4 +78,14 @@ class AuthTokenFilterCoverageTest {
         verifyNoInteractions(jwtUtils, userDetailsService);
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
+
+    @Test void ignoresAuthorizationHeaderThatIsNotBearer() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Basic credentials");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+        filter.doFilterInternal(request, response, chain);
+        verify(chain).doFilter(request, response);
+        verifyNoInteractions(jwtUtils, userDetailsService);
+    }
 }
