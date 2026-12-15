@@ -88,4 +88,17 @@ class AuthTokenFilterCoverageTest {
         verify(chain).doFilter(request, response);
         verifyNoInteractions(jwtUtils, userDetailsService);
     }
+
+    @Test void continuesWithoutAuthenticationWhenTokenIsInvalid() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.addHeader("Authorization", "Bearer invalid");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+        when(jwtUtils.validateJwtToken("invalid")).thenReturn(false);
+        filter.doFilterInternal(request, response, chain);
+        verify(chain).doFilter(request, response);
+        verify(jwtUtils).validateJwtToken("invalid");
+        verify(jwtUtils, never()).getUserNameFromJwtToken(anyString());
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
 }
