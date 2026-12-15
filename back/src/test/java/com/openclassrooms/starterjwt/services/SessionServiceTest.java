@@ -77,4 +77,9 @@ class SessionServiceTest {
         assertEquals(List.of(session), service.findAll());
         assertSame(session, service.getById(10L));
     }
+
+    @Test void getByIdThrowsWhenMissing() {
+        when(repository.findById(10L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -> service.getById(10L));
+    }
 }
