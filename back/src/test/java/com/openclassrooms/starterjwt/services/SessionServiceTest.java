@@ -104,4 +104,12 @@ class SessionServiceTest {
         assertEquals(List.of(user), session.getUsers());
         verify(repository).save(session);
     }
+
+    @Test void participateFailsForMissingSessionOrUser() {
+        when(repository.findById(10L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -> service.participate(10L, 3L));
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        when(userRepository.findById(3L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -> service.participate(10L, 3L));
+    }
 }
