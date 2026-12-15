@@ -44,4 +44,12 @@ class JwtUtilsCoverageTest {
         assertTrue(jwtUtils.validateJwtToken(token));
         assertEquals("jane@example.com", jwtUtils.getUserNameFromJwtToken(token));
     }
+
+    @Test void rejectsTokenSignedWithDifferentKey() {
+        String token = Jwts.builder().setSubject("jane@example.com")
+                .signWith(SignatureAlgorithm.HS512, "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ9876543210abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+                .compact();
+
+        assertFalse(jwtUtils.validateJwtToken(token));
+    }
 }
