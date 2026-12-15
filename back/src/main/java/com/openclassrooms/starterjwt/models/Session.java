@@ -60,7 +60,7 @@ public class Session {
     @Column(nullable = false)
     private String description;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "teacher_id", referencedColumnName = "id")
     private Teacher teacher;
 
