@@ -102,4 +102,38 @@ class ModelCoverageTest {
         assertNotEquals(first, new Object());
         assertEquals(first.hashCode(), sameId.hashCode());
     }
+
+    @Test void sessionBuilderConstructorsAndAccessorsCoverProperties() {
+        LocalDateTime timestamp = LocalDateTime.now();
+        Date date = new Date(1234L);
+        Teacher teacher = new Teacher().setId(4L);
+        ArrayList<User> users = new ArrayList<>();
+        Session.SessionBuilder builder = Session.builder().id(1L).name("Morning").date(date)
+                .description("Description").teacher(teacher).users(users).createdAt(timestamp).updatedAt(timestamp);
+        assertNotNull(builder.toString());
+        Session session = builder.build();
+        assertEquals(1L, session.getId());
+        assertEquals("Morning", session.getName());
+        assertEquals(date, session.getDate());
+        assertEquals("Description", session.getDescription());
+        assertEquals(teacher, session.getTeacher());
+        assertSame(users, session.getUsers());
+        assertEquals(timestamp, session.getCreatedAt());
+        assertEquals(timestamp, session.getUpdatedAt());
+        assertNotNull(session.toString());
+
+        session.setId(2L).setName("Evening").setDate(null).setDescription("Changed")
+                .setTeacher(null).setUsers(null).setCreatedAt(null).setUpdatedAt(null);
+        assertEquals(2L, session.getId());
+        assertEquals("Evening", session.getName());
+        assertNull(session.getDate());
+        assertEquals("Changed", session.getDescription());
+        assertNull(session.getTeacher());
+        assertNull(session.getUsers());
+        assertNull(session.getCreatedAt());
+        assertNull(session.getUpdatedAt());
+
+        assertNotNull(new Session());
+        assertNotNull(new Session(3L, "All args", date, "Description", teacher, users, timestamp, timestamp));
+    }
 }
