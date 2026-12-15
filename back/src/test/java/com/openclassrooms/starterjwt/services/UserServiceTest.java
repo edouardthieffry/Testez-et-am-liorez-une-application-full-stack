@@ -82,4 +82,9 @@ class UserServiceTest {
         assertNull(service.findById(2L));
         assertThrows(NotFoundException.class, () -> service.getById(2L));
     }
+
+    @Test void deleteMissingUserThrows() {
+        when(repository.findById(1L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -> service.deleteUser(1L, "a@b.c"));
+    }
 }
