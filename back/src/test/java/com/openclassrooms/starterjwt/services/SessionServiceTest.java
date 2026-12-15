@@ -82,4 +82,10 @@ class SessionServiceTest {
         when(repository.findById(10L)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class, () -> service.getById(10L));
     }
+
+    @Test void deleteLoadsAndDeletesSession() {
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        service.delete(10L);
+        verify(repository).delete(session);
+    }
 }
