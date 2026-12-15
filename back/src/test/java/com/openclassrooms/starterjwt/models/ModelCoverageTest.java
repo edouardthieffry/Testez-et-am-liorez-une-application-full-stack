@@ -65,4 +65,28 @@ class ModelCoverageTest {
         assertNotEquals(first, new Object());
         assertEquals(first.hashCode(), sameId.hashCode());
     }
+
+    @Test void teacherBuilderConstructorsAndAccessorsCoverProperties() {
+        LocalDateTime timestamp = LocalDateTime.now();
+        Teacher.TeacherBuilder builder = Teacher.builder().id(1L).firstName("Jane").lastName("Doe")
+                .createdAt(timestamp).updatedAt(timestamp);
+        assertNotNull(builder.toString());
+        Teacher teacher = builder.build();
+        assertEquals(1L, teacher.getId());
+        assertEquals("Jane", teacher.getFirstName());
+        assertEquals("Doe", teacher.getLastName());
+        assertEquals(timestamp, teacher.getCreatedAt());
+        assertEquals(timestamp, teacher.getUpdatedAt());
+        assertNotNull(teacher.toString());
+
+        teacher.setId(2L).setFirstName("Janet").setLastName("Roe").setCreatedAt(null).setUpdatedAt(null);
+        assertEquals(2L, teacher.getId());
+        assertEquals("Janet", teacher.getFirstName());
+        assertEquals("Roe", teacher.getLastName());
+        assertNull(teacher.getCreatedAt());
+        assertNull(teacher.getUpdatedAt());
+
+        assertNotNull(new Teacher());
+        assertNotNull(new Teacher(3L, "All", "Args", timestamp, timestamp));
+    }
 }
