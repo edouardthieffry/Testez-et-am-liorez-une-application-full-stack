@@ -1,28 +1,19 @@
 package com.openclassrooms.starterjwt.mapper;
-
 import com.openclassrooms.starterjwt.dto.TeacherDto;
 import com.openclassrooms.starterjwt.dto.UserDto;
 import com.openclassrooms.starterjwt.models.Teacher;
 import com.openclassrooms.starterjwt.models.User;
 import org.junit.jupiter.api.Test;
-
 import java.time.LocalDateTime;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
-
 class GeneratedMapperCoverageTest {
-
-
-
-
     // Vérifie les conversions MapStruct Teacher dans les deux sens, en liste et avec entrées nulles.
     @Test void teacherMapperCoversEntityDtoAndListConversions() {
         TeacherMapperImpl mapper = new TeacherMapperImpl();
         LocalDateTime timestamp = LocalDateTime.now();
         TeacherDto dto = new TeacherDto(1L, "Doe", "Jane", timestamp, timestamp);
         Teacher entity = mapper.toEntity(dto);
-
         assertEquals(1L, entity.getId());
         assertEquals("Doe", entity.getLastName());
         assertEquals("Jane", entity.getFirstName());
@@ -41,14 +32,12 @@ class GeneratedMapperCoverageTest {
         assertNull(mapper.toEntity((List<TeacherDto>) null));
         assertNull(mapper.toDto((List<Teacher>) null));
     }
-
     // Vérifie les conversions MapStruct User dans les deux sens, en liste et avec entrées nulles.
     @Test void userMapperCoversEntityDtoAndListConversions() {
         UserMapperImpl mapper = new UserMapperImpl();
         LocalDateTime timestamp = LocalDateTime.now();
         UserDto dto = new UserDto(1L, "jane@example.com", "Doe", "Jane", true, "hash", timestamp, timestamp);
         User entity = mapper.toEntity(dto);
-
         assertEquals(1L, entity.getId());
         assertEquals("jane@example.com", entity.getEmail());
         assertEquals("Doe", entity.getLastName());
