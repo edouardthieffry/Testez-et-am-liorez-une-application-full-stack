@@ -88,4 +88,12 @@ class SessionServiceTest {
         service.delete(10L);
         verify(repository).delete(session);
     }
+
+    @Test void updateUsesRequestedId() {
+        Session replacement = Session.builder().name("Changed").build();
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        when(repository.save(replacement)).thenReturn(replacement);
+        assertSame(replacement, service.update(10L, replacement));
+        assertEquals(10L, replacement.getId());
+    }
 }
