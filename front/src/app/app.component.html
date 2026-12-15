@@ -3,14 +3,14 @@
     <span>Yoga app</span>
     @if ($isLogged() | async) {
       <nav aria-label="Main navigation">
-        <a routerLink="/sessions" routerLinkActive="active" class="link">Sessions</a>
-        <a routerLink="/me" routerLinkActive="active" class="link">Account</a>
-        <button type="button" class="link" (click)="logout()">Logout</button>
+        <a routerLink="/sessions" routerLinkActive="active" class="link" data-cy="sessions-button">Sessions</a>
+        <a routerLink="/me" routerLinkActive="active" class="link" data-cy="account-button">Account</a>
+        <button type="button" class="link" (click)="logout()" data-cy="logout-button">Logout</button>
       </nav>
     } @else {
       <nav aria-label="Main navigation">
-        <a routerLink="/login" routerLinkActive="active" class="link">Login</a>
-        <a routerLink="/register" routerLinkActive="active" class="link">Register</a>
+        <a routerLink="/login" routerLinkActive="active" class="link" data-cy="login-button">Login</a>
+        <a routerLink="/register" routerLinkActive="active" class="link" data-cy="register-button">Register</a>
       </nav>
     }
   </mat-toolbar>

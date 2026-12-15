@@ -68,22 +68,22 @@ describe('AppComponent', () => {
 
     it('should show the Sessions, Account and Logout links', () => {
       expect(
-        debugElement.query(By.css('[data-testid="sessions-button"]')),
+        debugElement.query(By.css('[data-cy="sessions-button"]')),
       ).toBeTruthy();
       expect(
-        debugElement.query(By.css('[data-testid="account-button"]')),
+        debugElement.query(By.css('[data-cy="account-button"]')),
       ).toBeTruthy();
       expect(
-        debugElement.query(By.css('[data-testid="logout-button"]')),
+        debugElement.query(By.css('[data-cy="logout-button"]')),
       ).toBeTruthy();
     });
 
     it('should hide the Login and Register links', () => {
       const loginLink = debugElement.query(
-        By.css('[data-testid="login-button"]'),
+        By.css('[data-cy="login-button"]'),
       );
       const registerLink = debugElement.query(
-        By.css('[data-testid="register-button"]'),
+        By.css('[data-cy="register-button"]'),
       );
       expect(loginLink).toBeFalsy();
       expect(registerLink).toBeFalsy();
@@ -91,17 +91,17 @@ describe('AppComponent', () => {
 
     it('should log out the user and redirect to home when clicking Logout', () => {
       debugElement
-        .query(By.css('[data-testid="logout-button"]'))
+        .query(By.css('[data-cy="logout-button"]'))
         .nativeElement.click();
       fixture.detectChanges();
 
       expect(sessionService.isLogged).toBe(false);
       expect(router.navigate).toHaveBeenCalledWith(['']);
       expect(
-        debugElement.query(By.css('[data-testid="logout-button"]')),
+        debugElement.query(By.css('[data-cy="logout-button"]')),
       ).toBeFalsy();
       expect(
-        debugElement.query(By.css('[data-testid="login-button"]')),
+        debugElement.query(By.css('[data-cy="login-button"]')),
       ).toBeTruthy();
     });
   });
@@ -113,22 +113,22 @@ describe('AppComponent', () => {
 
     it('should show the Login and Register links', () => {
       expect(
-        debugElement.query(By.css('[data-testid="login-button"]')),
+        debugElement.query(By.css('[data-cy="login-button"]')),
       ).toBeTruthy();
       expect(
-        debugElement.query(By.css('[data-testid="register-button"]')),
+        debugElement.query(By.css('[data-cy="register-button"]')),
       ).toBeTruthy();
     });
 
     it('should hide the Sessions, Account and Logout links', () => {
       expect(
-        debugElement.query(By.css('[data-testid="sessions-button"]')),
+        debugElement.query(By.css('[data-cy="sessions-button"]')),
       ).toBeFalsy();
       expect(
-        debugElement.query(By.css('[data-testid="account-button"]')),
+        debugElement.query(By.css('[data-cy="account-button"]')),
       ).toBeFalsy();
       expect(
-        debugElement.query(By.css('[data-testid="logout-button"]')),
+        debugElement.query(By.css('[data-cy="logout-button"]')),
       ).toBeFalsy();
     });
   });

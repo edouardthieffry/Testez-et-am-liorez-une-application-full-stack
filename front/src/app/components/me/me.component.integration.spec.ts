@@ -121,7 +121,7 @@ describe('MeComponent Integration tests', () => {
     it('should show the admin message', () => {
       // Rechercher dans le DOM le message affiché aux administrateurs.
       const adminMessage = debugElement.query(
-        By.css('[data-testid="admin-message"]'),
+        By.css('[data-cy="admin-message"]'),
       );
       expect(adminMessage).toBeTruthy();
       expect(adminMessage.nativeElement.textContent.trim()).toBe(
@@ -146,7 +146,7 @@ describe('MeComponent Integration tests', () => {
     it('should delete the account, notify, log out and redirect when clicking Delete', () => {
       // Cliquer sur le bouton de suppression du compte dans le DOM.
       const deleteButton = debugElement.query(
-        By.css('[data-testid="delete-button"]'),
+        By.css('[data-cy="delete-button"]'),
       );
       deleteButton.nativeElement.click();
 

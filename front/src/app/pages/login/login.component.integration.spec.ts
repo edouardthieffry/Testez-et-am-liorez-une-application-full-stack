@@ -125,7 +125,7 @@ describe('LoginComponent Integration tests', () => {
 
     // Vérifier que le message d'erreur est présent et visible dans le DOM.
     const errorMessage = debugElement.query(
-      By.css('[data-testid="error-message"]'),
+      By.css('[data-cy="error-message"]'),
     );
     expect(errorMessage).toBeTruthy();
     expect(errorMessage.nativeElement.textContent.trim()).toBe(

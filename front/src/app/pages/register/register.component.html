@@ -20,7 +20,7 @@
             </mat-card-content>
             <button mat-raised-button color="primary" type="submit" data-cy="register-submit" [disabled]="form.invalid">Submit</button>
             @if (onError) {
-                <span class="error ml2">An error occurred</span>
+                <span class="error ml2" data-cy="error-message">An error occurred</span>
             }
         </form>
     </mat-card>

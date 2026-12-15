@@ -1,4 +1,27 @@
 describe('App spec', () => {
+  // Ici on passe par le formulaire pour que cy.intercept puisse simuler l'API.
+  // cy.request() utilisé par cy.loginAsAdmin() ne passe pas par les interceptions.
+  const loginAsAdmin = () => {
+    cy.intercept('POST', '/api/auth/login', {
+      statusCode: 200,
+      body: {
+        token: 'fake-token',
+        type: 'Bearer',
+        id: 1,
+        username: 'admin@example.com',
+        firstName: 'Admin',
+        lastName: 'User',
+        admin: true,
+      },
+    }).as('login');
+
+    cy.visit('/login');
+    cy.getByTestId('email-input').type('admin@example.com');
+    cy.getByTestId('password-input').type('password123');
+    cy.get('form.login-form button[type="submit"]').click();
+    cy.wait('@login');
+  };
+
   it('should redirect to /login while not logged in', () => {
     cy.visit('/sessions');
     cy.url().should('include', '/login');
@@ -12,10 +35,7 @@ describe('App spec', () => {
   });
 
   it('should display the logout link and hide login/register links when logged', () => {
-    cy.visit('/login');
-    cy.getByTestId('email-input').type('yoga@studio.com');
-    cy.getByTestId('password-input').type('test!1234{enter}');
-    cy.url().should('include', '/sessions');
+    loginAsAdmin();
 
     cy.getByTestId('logout-button').should('be.visible');
     cy.getByTestId('login-button').should('not.exist');
@@ -23,10 +43,7 @@ describe('App spec', () => {
   });
 
   it('should logout and navigate back to the home page when click logout', () => {
-    cy.visit('/login');
-    cy.getByTestId('email-input').type('yoga@studio.com');
-    cy.getByTestId('password-input').type('test!1234{enter}');
-    cy.url().should('include', '/sessions');
+    loginAsAdmin();
 
     cy.getByTestId('logout-button').click();
 

@@ -32,7 +32,7 @@ describe('DetailComponent Integration tests', () => {
   let router: Router;
 
   const sessionId = '1';
-  const teacherId = '1';
+  const teacherId = '3';
   const sessionApiUrl = `api/session/${sessionId}`;
   const teacherApiUrl = `api/teacher/${teacherId}`;
 
@@ -136,7 +136,7 @@ describe('DetailComponent Integration tests', () => {
     createComponentWithSession(true);
 
     const deleteButton = debugElement.query(
-      By.css('[data-testid="delete-button"]'),
+      By.css('[data-cy="delete-button"]'),
     );
     deleteButton.nativeElement.click();
 

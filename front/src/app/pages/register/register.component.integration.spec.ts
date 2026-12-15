@@ -107,7 +107,7 @@ describe('RegisterComponent Integration tests', () => {
 
     // Vérifier que l'erreur est visible, mémorisée par le composant et sans redirection.
     const errorMessage = debugElement.query(
-      By.css('[data-testid="error-message"]'),
+      By.css('[data-cy="error-message"]'),
     );
     expect(errorMessage).toBeTruthy();
     expect(errorMessage.nativeElement.textContent.trim()).toBe(
