@@ -36,4 +36,12 @@ class TeacherServiceTest {
         when(repository.findAll()).thenReturn(teachers);
         assertSame(teachers, service.findAll());
     }
+
+    @Test void findByIdReturnsTeacherOrNull() {
+        Teacher teacher = new Teacher();
+        when(repository.findById(1L)).thenReturn(Optional.of(teacher));
+        when(repository.findById(2L)).thenReturn(Optional.empty());
+        assertSame(teacher, service.findById(1L));
+        assertNull(service.findById(2L));
+    }
 }
