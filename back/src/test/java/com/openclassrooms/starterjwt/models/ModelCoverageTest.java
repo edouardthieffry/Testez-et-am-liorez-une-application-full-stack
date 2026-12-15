@@ -89,4 +89,17 @@ class ModelCoverageTest {
         assertNotNull(new Teacher());
         assertNotNull(new Teacher(3L, "All", "Args", timestamp, timestamp));
     }
+
+    @Test void teacherEqualityCoversSameNullDifferentTypeAndIds() {
+        Teacher first = new Teacher().setId(1L).setFirstName("Jane").setLastName("Doe");
+        Teacher sameId = new Teacher().setId(1L).setFirstName("Other").setLastName("Name");
+        Teacher differentId = new Teacher().setId(2L).setFirstName("Jane").setLastName("Doe");
+
+        assertEquals(first, first);
+        assertEquals(first, sameId);
+        assertNotEquals(first, differentId);
+        assertNotEquals(first, null);
+        assertNotEquals(first, new Object());
+        assertEquals(first.hashCode(), sameId.hashCode());
+    }
 }
