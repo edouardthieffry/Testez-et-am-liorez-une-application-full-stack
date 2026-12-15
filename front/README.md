@@ -1,46 +1,48 @@
-# Front-end Yoga App
+# Yoga
 
-Interface Angular 19. Le serveur de développement écoute sur le port `4200` et le proxy de développement redirige les appels `/api` vers l’API sur `localhost:8080`.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.16.
 
-## Installation et démarrage
+## Start the project
 
-Prérequis : Node.js et npm compatibles avec Angular 19. Depuis le dossier `front` :
+Git clone:
 
-```bash
-npm ci
-npm start
-```
+> git clone https://github.com/OpenClassrooms-Student-Center/P5-Full-Stack-testing
 
-Ouvrez [http://localhost:4200](http://localhost:4200). L’API doit être lancée séparément ; voir [les instructions du back](../back/README.md).
+Go inside folder:
 
-## Tests unitaires et rapport Jest
+> cd yoga
 
-Lancer les tests unitaires :
+Install dependencies:
 
-```bash
-npm test
-```
+> npm install
 
-Générer le rapport de couverture Jest :
+Launch Front-end:
 
-```bash
-npm test -- --coverage
-```
+> npm run start;
 
-Le rapport HTML est créé dans `coverage/jest/lcov-report/index.html`. La configuration Jest fixe un seuil global de 80 % pour les instructions.
 
-## Tests end-to-end et rapport Cypress
+### Test
 
-Avec l’API démarrée, exécuter les tests Cypress en mode CI :
+#### E2E
 
-```bash
-npm run e2e:ci
-```
+Launching e2e test:
 
-La commande utilise le build instrumenté pour la couverture. Après l’exécution, générer le rapport Istanbul :
+> npm run e2e
 
-```bash
-npm run e2e:coverage
-```
+Generate coverage report (you should launch e2e test before):
 
-Le rapport HTML est créé dans `coverage/lcov-report/index.html`. La commande `npm run e2e` lance Cypress en mode interactif.
+> npm run e2e:coverage
+
+Report is available here:
+
+> front/coverage/lcov-report/index.html
+
+#### Unitary test
+
+Launching test:
+
+> npm run test
+
+for following change:
+
+> npm run test:watch
