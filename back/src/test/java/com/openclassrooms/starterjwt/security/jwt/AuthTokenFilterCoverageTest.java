@@ -68,4 +68,14 @@ class AuthTokenFilterCoverageTest {
 
 
 
+
+    @Test void continuesWithoutAuthorizationHeader() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+        filter.doFilterInternal(request, response, chain);
+        verify(chain).doFilter(request, response);
+        verifyNoInteractions(jwtUtils, userDetailsService);
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
 }
