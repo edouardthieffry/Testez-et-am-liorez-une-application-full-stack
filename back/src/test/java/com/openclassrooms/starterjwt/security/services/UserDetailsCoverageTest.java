@@ -24,4 +24,18 @@ class UserDetailsCoverageTest {
 
 
 
+
+    @Test void detailsServiceMapsExistingUserFields() {
+        User user = new User("jane@example.com", "Doe", "Jane", "hash", true).setId(7L);
+        when(repository.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
+
+        UserDetailsImpl details = (UserDetailsImpl) new UserDetailsServiceImpl(repository).loadUserByUsername(user.getEmail());
+
+        assertEquals(7L, details.getId());
+        assertEquals(user.getEmail(), details.getUsername());
+        assertEquals("Jane", details.getFirstName());
+        assertEquals("Doe", details.getLastName());
+        assertEquals("hash", details.getPassword());
+        assertTrue(details.getAuthorities().isEmpty());
+    }
 }
