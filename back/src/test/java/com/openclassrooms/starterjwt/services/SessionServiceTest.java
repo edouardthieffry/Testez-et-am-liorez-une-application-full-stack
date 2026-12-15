@@ -112,4 +112,12 @@ class SessionServiceTest {
         when(userRepository.findById(3L)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class, () -> service.participate(10L, 3L));
     }
+
+    @Test void participateRejectsDuplicate() {
+        session.getUsers().add(user);
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        when(userRepository.findById(3L)).thenReturn(Optional.of(user));
+        assertThrows(BadRequestException.class, () -> service.participate(10L, 3L));
+        verify(repository, never()).save(any());
+    }
 }
