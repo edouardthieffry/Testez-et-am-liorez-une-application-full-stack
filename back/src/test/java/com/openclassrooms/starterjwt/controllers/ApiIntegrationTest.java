@@ -2,7 +2,10 @@ package com.openclassrooms.starterjwt.controllers;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.openclassrooms.starterjwt.models.Session;
 import com.openclassrooms.starterjwt.models.Teacher;
+import com.openclassrooms.starterjwt.models.User;
+import com.openclassrooms.starterjwt.repository.SessionRepository;
 import com.openclassrooms.starterjwt.repository.TeacherRepository;
 import com.openclassrooms.starterjwt.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +16,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -36,11 +43,13 @@ class ApiIntegrationTest {
     @Autowired ObjectMapper mapper;
     @Autowired TeacherRepository teacherRepository;
     @Autowired UserRepository userRepository;
+    @Autowired SessionRepository sessionRepository;
 
     private static final String EMAIL = "member@example.com";
     private static final String PASSWORD = "password123";
 
     @BeforeEach void registerMember() throws Exception {
+        sessionRepository.deleteAll();
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"" + EMAIL + "\",\"lastName\":\"Doe\",\"firstName\":\"Jane\",\"password\":\"" + PASSWORD + "\"}"));
     }
@@ -99,6 +108,116 @@ class ApiIntegrationTest {
         mvc.perform(get("/api/user/" + userRepository.findByEmail(EMAIL).orElseThrow().getId()).header("Authorization", "Bearer " + token()))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.email").value(EMAIL))
                 .andExpect(jsonPath("$.password").doesNotExist());
+    }
+
+    @Test void sessionCreationPersistsAndReturnsTheSession() throws Exception {
+        Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Jane").setLastName("Doe"));
+        mvc.perform(post("/api/session").header("Authorization", "Bearer " + token())
+                        .contentType(MediaType.APPLICATION_JSON).content(sessionPayload("Created session", teacher.getId())))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Created session"))
+                .andExpect(jsonPath("$.teacher_id").value(teacher.getId()));
+        org.junit.jupiter.api.Assertions.assertEquals(1, sessionRepository.count());
+    }
+
+    @Test void sessionCreationRejectsMissingRequiredFields() throws Exception {
+        mvc.perform(post("/api/session").header("Authorization", "Bearer " + token())
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test void sessionUpdatePersistsChanges() throws Exception {
+        Session session = saveSession(List.of());
+        mvc.perform(put("/api/session/" + session.getId()).header("Authorization", "Bearer " + token())
+                        .contentType(MediaType.APPLICATION_JSON).content(sessionPayload("Updated session", session.getTeacher().getId())))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Updated session"));
+        org.junit.jupiter.api.Assertions.assertEquals("Updated session", sessionRepository.findById(session.getId()).orElseThrow().getName());
+    }
+
+    @Test void sessionUpdateRejectsMissingSessionAndInvalidFields() throws Exception {
+        String auth = "Bearer " + token();
+        Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Jane").setLastName("Doe"));
+        mvc.perform(put("/api/session/99999").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON).content(sessionPayload("Valid body", teacher.getId())))
+                .andExpect(status().isNotFound());
+        mvc.perform(put("/api/session/1").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test void malformedSessionIdsReturnBadRequest() throws Exception {
+        String auth = "Bearer " + token();
+        mvc.perform(get("/api/session/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
+        mvc.perform(put("/api/session/invalid").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(delete("/api/session/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
+    }
+
+    @Test void sessionDeletionRemovesSessionAndMissingIdReturnsNotFound() throws Exception {
+        Session session = saveSession(List.of());
+        String auth = "Bearer " + token();
+        mvc.perform(delete("/api/session/" + session.getId()).header("Authorization", auth)).andExpect(status().isOk());
+        org.junit.jupiter.api.Assertions.assertFalse(sessionRepository.existsById(session.getId()));
+        mvc.perform(delete("/api/session/99999").header("Authorization", auth)).andExpect(status().isNotFound());
+    }
+
+    @Test void participationAddsAuthenticatedUserToSession() throws Exception {
+        Session session = saveSession(List.of());
+        User user = userRepository.findByEmail(EMAIL).orElseThrow();
+        mvc.perform(post("/api/session/" + session.getId() + "/participate/" + user.getId())
+                        .header("Authorization", "Bearer " + token()))
+                .andExpect(status().isOk());
+        org.junit.jupiter.api.Assertions.assertTrue(sessionRepository.findById(session.getId()).orElseThrow().getUsers()
+                .stream().anyMatch(participant -> participant.getId().equals(user.getId())));
+    }
+
+    @Test void participationReturnsNotFoundForMissingSession() throws Exception {
+        User user = userRepository.findByEmail(EMAIL).orElseThrow();
+        mvc.perform(post("/api/session/99999/participate/" + user.getId()).header("Authorization", "Bearer " + token()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test void participationReturnsNotFoundForMissingUser() throws Exception {
+        Session session = saveSession(List.of());
+        mvc.perform(post("/api/session/" + session.getId() + "/participate/99999")
+                        .header("Authorization", "Bearer " + token()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test void duplicateParticipationReturnsBadRequest() throws Exception {
+        User user = userRepository.findByEmail(EMAIL).orElseThrow();
+        Session session = saveSession(List.of(user));
+        mvc.perform(post("/api/session/" + session.getId() + "/participate/" + user.getId())
+                        .header("Authorization", "Bearer " + token()))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test void withdrawalRemovesParticipantFromSession() throws Exception {
+        User user = userRepository.findByEmail(EMAIL).orElseThrow();
+        Session session = saveSession(List.of(user));
+        mvc.perform(delete("/api/session/" + session.getId() + "/participate/" + user.getId())
+                        .header("Authorization", "Bearer " + token()))
+                .andExpect(status().isOk());
+        org.junit.jupiter.api.Assertions.assertTrue(sessionRepository.findById(session.getId()).orElseThrow().getUsers().isEmpty());
+    }
+
+    @Test void withdrawalByNonParticipantReturnsBadRequest() throws Exception {
+        Session session = saveSession(List.of());
+        User user = userRepository.findByEmail(EMAIL).orElseThrow();
+        mvc.perform(delete("/api/session/" + session.getId() + "/participate/" + user.getId())
+                        .header("Authorization", "Bearer " + token()))
+                .andExpect(status().isBadRequest());
+    }
+
+    private Session saveSession(List<User> participants) {
+        Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Teacher").setLastName("Test"));
+        return sessionRepository.save(Session.builder().name("Test session").date(new Date())
+                .description("Session description").teacher(teacher).users(new ArrayList<>(participants)).build());
+    }
+
+    private String sessionPayload(String name, Long teacherId) throws Exception {
+        return mapper.writeValueAsString(java.util.Map.of("name", name, "date", 1735689600000L,
+                "teacher_id", teacherId, "description", "Session description", "users", List.of()));
     }
 
     private String token() throws Exception {
