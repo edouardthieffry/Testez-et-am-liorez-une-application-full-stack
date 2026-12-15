@@ -44,4 +44,11 @@ class UserServiceTest {
 
 
 
+
+    @Test void registerEncodesAndSavesNewAccount() {
+        when(repository.existsByEmail("a@b.c")).thenReturn(false);
+        when(encoder.encode("pw")).thenReturn("hash");
+        assertTrue(service.register("a@b.c", "Doe", "Jane", "pw"));
+        verify(repository).save(argThat(user -> user.getEmail().equals("a@b.c") && user.getPassword().equals("hash") && !user.isAdmin()));
+    }
 }
