@@ -189,4 +189,16 @@ class ModelCoverageTest {
         assertThrows(NullPointerException.class, () -> new User(1L, "mail@example.com", "Last", null, "hash", false, null, null));
         assertThrows(NullPointerException.class, () -> new User(1L, "mail@example.com", "Last", "First", null, false, null, null));
     }
+
+    @Test void userEqualityHandlesNullIdsAndCanEqualFailure() {
+        User nullId = new User("one@example.com", "One", "First", "hash", false);
+        User anotherNullId = new User("two@example.com", "Two", "Second", "different", true);
+        User nonNullId = new User("three@example.com", "Three", "Third", "hash", false).setId(3L);
+        assertEquals(nullId, anotherNullId);
+        assertNotEquals(nullId, nonNullId);
+        assertNotEquals(nonNullId, nullId);
+        assertNotEquals(nullId, new NonEqualUser());
+        assertNotEquals(nullId, null);
+        assertEquals(nullId.hashCode(), anotherNullId.hashCode());
+    }
 }
