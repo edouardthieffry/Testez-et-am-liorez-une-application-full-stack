@@ -44,4 +44,9 @@ class TeacherServiceTest {
         assertSame(teacher, service.findById(1L));
         assertNull(service.findById(2L));
     }
+
+    @Test void getByIdThrowsWhenMissing() {
+        when(repository.findById(1L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -> service.getById(1L));
+    }
 }
