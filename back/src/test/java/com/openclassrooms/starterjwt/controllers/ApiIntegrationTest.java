@@ -110,6 +110,39 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.password").doesNotExist());
     }
 
+    @Test void accountDetailsReturnNotFoundForUnknownUser() throws Exception {
+        mvc.perform(get("/api/user/99999").header("Authorization", "Bearer " + token()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test void malformedUserIdsReturnBadRequest() throws Exception {
+        String auth = "Bearer " + token();
+        mvc.perform(get("/api/user/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
+        mvc.perform(delete("/api/user/invalid").header("Authorization", auth)).andExpect(status().isBadRequest());
+    }
+
+    @Test void authenticatedUserCanDeleteTheirOwnAccount() throws Exception {
+        Long userId = userRepository.findByEmail(EMAIL).orElseThrow().getId();
+        mvc.perform(delete("/api/user/" + userId).header("Authorization", "Bearer " + token()))
+                .andExpect(status().isOk());
+        org.junit.jupiter.api.Assertions.assertFalse(userRepository.existsById(userId));
+    }
+
+    @Test void userCannotDeleteAnotherUsersAccount() throws Exception {
+        mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"other@example.com\",\"lastName\":\"Other\",\"firstName\":\"User\",\"password\":\"password123\"}"))
+                .andExpect(status().isOk());
+        Long otherUserId = userRepository.findByEmail("other@example.com").orElseThrow().getId();
+        mvc.perform(delete("/api/user/" + otherUserId).header("Authorization", "Bearer " + token()))
+                .andExpect(status().isUnauthorized());
+        org.junit.jupiter.api.Assertions.assertTrue(userRepository.existsById(otherUserId));
+    }
+
+    @Test void deletingUnknownUserReturnsNotFound() throws Exception {
+        mvc.perform(delete("/api/user/99999").header("Authorization", "Bearer " + token()))
+                .andExpect(status().isNotFound());
+    }
+
     @Test void sessionCreationPersistsAndReturnsTheSession() throws Exception {
         Teacher teacher = teacherRepository.save(new Teacher().setFirstName("Jane").setLastName("Doe"));
         mvc.perform(post("/api/session").header("Authorization", "Bearer " + token())
