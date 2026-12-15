@@ -69,4 +69,8 @@ class JwtUtilsCoverageTest {
 
         assertFalse(jwtUtils.validateJwtToken(unsecuredToken));
     }
+
+    @Test void rejectsEmptyToken() {
+        assertFalse(jwtUtils.validateJwtToken(""));
+    }
 }
