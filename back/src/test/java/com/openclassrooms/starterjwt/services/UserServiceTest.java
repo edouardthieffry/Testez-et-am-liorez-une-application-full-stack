@@ -73,4 +73,13 @@ class UserServiceTest {
         verify(repository).delete(user);
         assertThrows(UnauthorizedException.class, () -> service.deleteUser(1L, "other@b.c"));
     }
+
+    @Test void findByIdIsNullableAndGetByIdThrows() {
+        User user = new User("a@b.c", "Doe", "Jane", "pw", false);
+        when(repository.findById(1L)).thenReturn(Optional.of(user));
+        when(repository.findById(2L)).thenReturn(Optional.empty());
+        assertSame(user, service.findById(1L));
+        assertNull(service.findById(2L));
+        assertThrows(NotFoundException.class, () -> service.getById(2L));
+    }
 }
