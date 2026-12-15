@@ -63,4 +63,10 @@ class JwtUtilsCoverageTest {
 
         assertFalse(jwtUtils.validateJwtToken(token));
     }
+
+    @Test void rejectsUnsupportedUnsecuredToken() {
+        String unsecuredToken = "eyJhbGciOiJub25lIn0.eyJzdWIiOiJqYW5lQGV4YW1wbGUuY29tIn0.";
+
+        assertFalse(jwtUtils.validateJwtToken(unsecuredToken));
+    }
 }
