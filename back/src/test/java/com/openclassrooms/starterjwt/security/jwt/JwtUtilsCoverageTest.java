@@ -52,4 +52,8 @@ class JwtUtilsCoverageTest {
 
         assertFalse(jwtUtils.validateJwtToken(token));
     }
+
+    @Test void rejectsMalformedToken() {
+        assertFalse(jwtUtils.validateJwtToken("not-a-jwt"));
+    }
 }
