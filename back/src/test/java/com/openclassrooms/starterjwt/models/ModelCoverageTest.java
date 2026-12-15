@@ -149,4 +149,24 @@ class ModelCoverageTest {
         assertNotEquals(first, new Object());
         assertEquals(first.hashCode(), sameId.hashCode());
     }
+
+
+
+
+
+
+
+
+
+    private static class NonEqualUser extends User {
+        @Override protected boolean canEqual(Object other) { return false; }
+    }
+
+    private static class NonEqualTeacher extends Teacher {
+        @Override protected boolean canEqual(Object other) { return false; }
+    }
+
+    private static class NonEqualSession extends Session {
+        @Override protected boolean canEqual(Object other) { return false; }
+    }
 }
