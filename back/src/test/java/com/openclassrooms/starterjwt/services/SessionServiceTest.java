@@ -68,4 +68,13 @@ class SessionServiceTest {
 
 
 
+
+    @Test void createFindAndGetSession() {
+        when(repository.save(session)).thenReturn(session);
+        when(repository.findAll()).thenReturn(List.of(session));
+        when(repository.findById(10L)).thenReturn(Optional.of(session));
+        assertSame(session, service.create(session));
+        assertEquals(List.of(session), service.findAll());
+        assertSame(session, service.getById(10L));
+    }
 }
