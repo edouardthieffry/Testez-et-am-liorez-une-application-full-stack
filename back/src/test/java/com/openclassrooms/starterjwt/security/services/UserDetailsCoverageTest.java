@@ -38,4 +38,11 @@ class UserDetailsCoverageTest {
         assertEquals("hash", details.getPassword());
         assertTrue(details.getAuthorities().isEmpty());
     }
+
+    @Test void detailsServiceThrowsWhenEmailDoesNotExist() {
+        when(repository.findByEmail("missing@example.com")).thenReturn(Optional.empty());
+
+        assertThrows(UsernameNotFoundException.class,
+                () -> new UserDetailsServiceImpl(repository).loadUserByUsername("missing@example.com"));
+    }
 }
