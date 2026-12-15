@@ -51,4 +51,11 @@ class UserServiceTest {
         assertTrue(service.register("a@b.c", "Doe", "Jane", "pw"));
         verify(repository).save(argThat(user -> user.getEmail().equals("a@b.c") && user.getPassword().equals("hash") && !user.isAdmin()));
     }
+
+    @Test void registerRejectsDuplicateEmail() {
+        when(repository.existsByEmail("a@b.c")).thenReturn(true);
+        assertFalse(service.register("a@b.c", "Doe", "Jane", "pw"));
+        verifyNoInteractions(encoder);
+        verify(repository, never()).save(any());
+    }
 }
