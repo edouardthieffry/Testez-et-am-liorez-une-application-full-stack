@@ -125,6 +125,10 @@ describe('FormComponent Integration tests', () => {
     fixture.detectChanges();
 
     if (!isAdmin) {
+      const teacherReq = httpTestingController.expectOne(teacherApiUrl);
+      expect(teacherReq.request.method).toBe('GET');
+      teacherReq.flush(mockTeachers);
+      fixture.detectChanges();
       return;
     }
 
