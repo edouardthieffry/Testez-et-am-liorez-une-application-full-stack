@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SessionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">yoga-app</a> &gt; <a href="index.source.html" class="el_package">com.openclassrooms.starterjwt.services</a> &gt; <span class="el_source">SessionService.java</span></div><h1>SessionService.java</h1><pre class="source lang-java linenums">package com.openclassrooms.starterjwt.services;
+
+import com.openclassrooms.starterjwt.exception.BadRequestException;
+import com.openclassrooms.starterjwt.exception.NotFoundException;
+import com.openclassrooms.starterjwt.models.Session;
+import com.openclassrooms.starterjwt.models.User;
+import com.openclassrooms.starterjwt.repository.SessionRepository;
+import com.openclassrooms.starterjwt.repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class SessionService {
+    private final SessionRepository sessionRepository;
+
+    private final UserRepository userRepository;
+
+<span class="fc" id="L20">    public SessionService(SessionRepository sessionRepository, UserRepository userRepository) {</span>
+<span class="fc" id="L21">        this.sessionRepository = sessionRepository;</span>
+<span class="fc" id="L22">        this.userRepository = userRepository;</span>
+<span class="fc" id="L23">    }</span>
+
+    public Session create(Session session) {
+<span class="fc" id="L26">        return this.sessionRepository.save(session);</span>
+    }
+
+    public void delete(Long id) {
+<span class="fc" id="L30">        Session session = getById(id);</span>
+<span class="fc" id="L31">        this.sessionRepository.delete(session);</span>
+<span class="fc" id="L32">    }</span>
+
+    public List&lt;Session&gt; findAll() {
+<span class="fc" id="L35">        return this.sessionRepository.findAll();</span>
+    }
+
+    public Session getById(Long id) {
+<span class="fc" id="L39">        return this.sessionRepository.findById(id).orElseThrow(NotFoundException::new);</span>
+    }
+
+    public Session update(Long id, Session session) {
+<span class="fc" id="L43">        getById(id);</span>
+<span class="fc" id="L44">        session.setId(id);</span>
+<span class="fc" id="L45">        return this.sessionRepository.save(session);</span>
+    }
+
+    public void participate(Long id, Long userId) {
+<span class="fc" id="L49">        Session session = this.sessionRepository.findById(id).orElse(null);</span>
+<span class="fc" id="L50">        User user = this.userRepository.findById(userId).orElse(null);</span>
+<span class="fc bfc" id="L51" title="All 4 branches covered.">        if (session == null || user == null) {</span>
+<span class="fc" id="L52">            throw new NotFoundException();</span>
+        }
+
+<span class="fc" id="L55">        boolean alreadyParticipate = session.getUsers().stream().anyMatch(o -&gt; o.getId().equals(userId));</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (alreadyParticipate) {</span>
+<span class="fc" id="L57">            throw new BadRequestException();</span>
+        }
+
+<span class="fc" id="L60">        session.getUsers().add(user);</span>
+
+<span class="fc" id="L62">        this.sessionRepository.save(session);</span>
+<span class="fc" id="L63">    }</span>
+
+    public void noLongerParticipate(Long id, Long userId) {
+<span class="fc" id="L66">        Session session = this.sessionRepository.findById(id).orElse(null);</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (session == null) {</span>
+<span class="fc" id="L68">            throw new NotFoundException();</span>
+        }
+
+<span class="fc" id="L71">        boolean alreadyParticipate = session.getUsers().stream().anyMatch(o -&gt; o.getId().equals(userId));</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if (!alreadyParticipate) {</span>
+<span class="fc" id="L73">            throw new BadRequestException();</span>
+        }
+
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        session.setUsers(session.getUsers().stream().filter(user -&gt; !user.getId().equals(userId)).collect(Collectors.toList()));</span>
+
+<span class="fc" id="L78">        this.sessionRepository.save(session);</span>
+<span class="fc" id="L79">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
