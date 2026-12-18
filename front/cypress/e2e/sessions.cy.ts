@@ -9,17 +9,17 @@ const teacher = {
 }
 
 // Prépare une session administrateur dans l'application en simulant la connexion.
-function loginAsAdmin(): void {
+function loginAs(admin = true): void {
   cy.intercept('POST', '/api/auth/login', {
     statusCode: 200,
     body: {
       token: 'fake-token',
       type: 'Bearer',
-      id: 1,
-      username: 'admin@example.com',
-      firstName: 'Admin',
+      id: admin ? 1 : 2,
+      username: admin ? 'admin@example.com' : 'user@example.com',
+      firstName: admin ? 'Admin' : 'Regular',
       lastName: 'User',
-      admin: true,
+      admin,
     },
   }).as('login')
 
@@ -54,7 +54,7 @@ describe('Gestion des sessions', () => {
     }).as('sessions')
     cy.intercept('GET', '**/api/teacher', { body: [teacher] }).as('teachers')
 
-    loginAsAdmin()
+    loginAs()
     cy.wait('@sessions')
     cy.contains('button', 'Create').click()
     cy.wait('@teachers')
@@ -106,7 +106,7 @@ describe('Gestion des sessions', () => {
     cy.intercept('GET', '**/api/session/42', { body: existingSession }).as('sessionDetail')
     cy.intercept('GET', '**/api/teacher', { body: [teacher] }).as('teachers')
 
-    loginAsAdmin()
+    loginAs()
     cy.wait('@sessions')
     cy.contains('.item', existingSession.name).within(() => {
       cy.contains('button', 'Edit').click()
@@ -155,7 +155,7 @@ describe('Gestion des sessions', () => {
     cy.intercept('GET', '**/api/session/42', { body: sessionToDelete }).as('sessionDetail')
     cy.intercept('GET', '**/api/teacher/3', { body: teacher }).as('teacherDetail')
 
-    loginAsAdmin()
+    loginAs()
     cy.wait('@sessions')
     cy.contains('.item', sessionToDelete.name).within(() => {
       cy.contains('button', 'Detail').click()
@@ -174,5 +174,50 @@ describe('Gestion des sessions', () => {
     // La session supprimée ne doit plus être présente dans la liste.
     cy.url().should('include', '/sessions')
     cy.contains('.item', sessionToDelete.name).should('not.exist')
+  })
+
+  it('lets a regular user participate in and leave a session', () => {
+    let session = {
+      id: 42,
+      name: 'Session ouverte aux participants',
+      description: 'Une séance de yoga',
+      date: '2026-06-15',
+      teacher_id: teacher.id,
+      users: [] as number[],
+      createdAt: '2025-01-01T00:00:00.000Z',
+      updatedAt: '2025-01-01T00:00:00.000Z',
+    }
+
+    cy.intercept('GET', '**/api/session', { body: [session] }).as('sessions')
+    cy.intercept('GET', '**/api/session/42', (request) => {
+      request.reply({ body: session })
+    }).as('sessionDetail')
+    cy.intercept('GET', '**/api/teacher/3', { body: teacher }).as('teacherDetail')
+    cy.intercept('POST', '**/api/session/42/participate/2', (request) => {
+      session = { ...session, users: [2] }
+      request.reply({ statusCode: 200, body: {} })
+    }).as('participate')
+    cy.intercept('DELETE', '**/api/session/42/participate/2', (request) => {
+      session = { ...session, users: [] }
+      request.reply({ statusCode: 200, body: {} })
+    }).as('unparticipate')
+
+    loginAs(false)
+    cy.wait('@sessions')
+    cy.contains('.item', session.name).within(() => {
+      cy.contains('button', 'Detail').click()
+    })
+    cy.wait('@sessionDetail')
+    cy.wait('@teacherDetail')
+
+    cy.contains('button', 'Participate').click()
+    cy.wait('@participate')
+    cy.wait('@sessionDetail')
+    cy.contains('button', 'Do not participate').should('be.visible')
+
+    cy.contains('button', 'Do not participate').click()
+    cy.wait('@unparticipate')
+    cy.wait('@sessionDetail')
+    cy.contains('button', 'Participate').should('be.visible')
   })
 })

@@ -101,4 +101,4 @@ Les DTO et objets des packages `dto`, `payload/request` et `payload/response` so
 
 - **Back-end** : JaCoCo applique un minimum de 80 % par classe pour les compteurs class, instruction, branche, ligne, méthode et complexité. Ces règles sont déclarées dans `back/pom.xml` et contrôlées par `mvn verify`.
 - **Front-end Jest** : seuil global de 80 % pour les statements, branches, fonctions et lignes, dans `front/jest.config.js`. `npm run test:coverage` collecte tous les fichiers TypeScript applicatifs sous `front/src/app` et échoue si un seuil n'est pas atteint.
-- **Front-end Cypress/NYC** : `npm run e2e:coverage` produit un rapport distinct limité au code exécuté par les tests E2E. Il n'inclut pas les tests Jest et n'applique pas le seuil global de 80 %.
+- **Front-end Cypress/NYC** : `npm run e2e:coverage` produit un rapport distinct limité au code exécuté par les tests E2E et vérifie aussi un seuil global de 80 % pour les statements, branches, fonctions et lignes.
