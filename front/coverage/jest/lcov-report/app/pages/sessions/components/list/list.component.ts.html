@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>14/14</span>
+                <span class='fraction'>0/14</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>0/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>0/12</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line low'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -90,43 +90,43 @@
 <a name='L25'></a><a href='#L25'>25</a>
 <a name='L26'></a><a href='#L26'>26</a>
 <a name='L27'></a><a href='#L27'>27</a>
-<a name='L28'></a><a href='#L28'>28</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<a name='L28'></a><a href='#L28'>28</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Component, inject } from '@angular/core';
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" >import { Component, inject } from '@angular/core';</span>
 import { Observable } from 'rxjs';
 import { SessionInformation } from '../../../../core/models/sessionInformation.interface';
-import { SessionService } from '../../../../core/service/session.service';
+<span class="cstat-no" title="statement not covered" >import { SessionService } from '../../../../core/service/session.service';</span>
 import { Session } from '../../../../core/models/session.interface';
-import { SessionApiService } from '../../../../core/service/session-api.service';
-import { MaterialModule } from "../../../../shared/material.module";
-import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";
-import { FlexModule } from '@angular/flex-layout';
+<span class="cstat-no" title="statement not covered" >import { SessionApiService } from '../../../../core/service/session-api.service';</span>
+<span class="cstat-no" title="statement not covered" >import { MaterialModule } from "../../../../shared/material.module";</span>
+<span class="cstat-no" title="statement not covered" >import { CommonModule } from "@angular/common";</span>
+<span class="cstat-no" title="statement not covered" >import { RouterModule } from "@angular/router";</span>
+<span class="cstat-no" title="statement not covered" >import { FlexModule } from '@angular/flex-layout';</span>
 &nbsp;
 @Component({
   selector: 'app-list',
@@ -134,14 +134,14 @@ import { FlexModule } from '@angular/flex-layout';
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss']
 })
-export class ListComponent {
-  private sessionApiService = inject(SessionApiService);
-  private sessionService = inject(SessionService);
+export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >class <span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >L</span>istComponent </span>{</span></span>
+  private <span class="cstat-no" title="statement not covered" >sessionApiService = inject(SessionApiService);</span>
+  private <span class="cstat-no" title="statement not covered" >sessionService = inject(SessionService);</span>
 &nbsp;
-  public sessions$: Observable&lt;Session[]&gt; = this.sessionApiService.all();
+  public <span class="cstat-no" title="statement not covered" >sessions$: Observable&lt;Session[]&gt; = this.sessionApiService.all();</span>
 &nbsp;
-  get user(): SessionInformation | undefined {
-    return this.sessionService.sessionInformation;
+<span class="fstat-no" title="function not covered" >  get u</span>ser(): SessionInformation | undefined {
+<span class="cstat-no" title="statement not covered" >    return this.sessionService.sessionInformation;</span>
   }
 }
 &nbsp;</pre></td></tr></table></pre>
@@ -151,7 +151,7 @@ export class ListComponent {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T11:53:29.085Z
+                at 2026-12-18T15:26:16.944Z
             </div>
         <script src="../../../../../prettify.js"></script>
         <script>

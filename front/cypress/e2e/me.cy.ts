@@ -36,7 +36,7 @@ describe('Mon compte', () => {
     cy.wait('@user')
 
     cy.contains('h1', 'User information').should('be.visible')
-    cy.contains('Name: Grace HOPPER').should('be.visible')
+    cy.contains('Name: Camille MARTIN').should('be.visible')
     cy.contains('Email: user@example.com').should('be.visible')
     cy.contains('Create at:').should('be.visible')
     cy.contains('Last update:').should('be.visible')
@@ -44,6 +44,39 @@ describe('Mon compte', () => {
 
     cy.get('button mat-icon').contains('arrow_back').parent('button').click()
     cy.url().should('include', '/sessions')
+  })
+
+  it('n’affiche pas les informations du compte avant la réponse du serveur', () => {
+    cy.intercept('GET', '**/api/user/2', {
+      body: regularUser,
+      delay: 1000,
+    }).as('user')
+
+    loginAs(false)
+    cy.getByTestId('account-button').click()
+
+    cy.contains('h1', 'User information').should('be.visible')
+    cy.contains('Name: Camille MARTIN').should('not.exist')
+    cy.getByTestId('delete-button').should('not.exist')
+
+    cy.wait('@user')
+    cy.contains('Name: Camille MARTIN').should('be.visible')
+    cy.getByTestId('delete-button').should('be.visible')
+  })
+
+  it('laisse le profil vide si le chargement du compte échoue', () => {
+    cy.intercept('GET', '**/api/user/2', {
+      statusCode: 500,
+      body: {},
+    }).as('user')
+
+    loginAs(false)
+    cy.getByTestId('account-button').click()
+    cy.wait('@user')
+
+    cy.contains('h1', 'User information').should('be.visible')
+    cy.contains('Name: Camille MARTIN').should('not.exist')
+    cy.getByTestId('delete-button').should('not.exist')
   })
 
   it('indique quand le compte appartient à un administrateur', () => {
@@ -79,5 +112,24 @@ describe('Mon compte', () => {
     cy.getByTestId('login-button').should('be.visible')
     cy.getByTestId('logout-button').should('not.exist')
     cy.contains('Your account has been deleted !').should('be.visible')
+  })
+
+  it('garde la session ouverte si la suppression du compte échoue', () => {
+    cy.intercept('GET', '**/api/user/2', { body: regularUser }).as('user')
+    cy.intercept('DELETE', '**/api/user/2', {
+      statusCode: 500,
+      body: {},
+    }).as('deleteUser')
+
+    loginAs(false)
+    cy.getByTestId('account-button').click()
+    cy.wait('@user')
+    cy.getByTestId('delete-button').click()
+
+    cy.wait('@deleteUser')
+    cy.url().should('include', '/me')
+    cy.getByTestId('logout-button').should('be.visible')
+    cy.getByTestId('login-button').should('not.exist')
+    cy.contains('Your account has been deleted !').should('not.exist')
   })
 })

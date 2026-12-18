@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>24/24</span>
+                <span class='fraction'>0/24</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>4/4</span>
+                <span class='fraction'>0/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>22/22</span>
+                <span class='fraction'>0/22</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line low'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -118,36 +118,34 @@
 <a name='L53'></a><a href='#L53'>53</a>
 <a name='L54'></a><a href='#L54'>54</a>
 <a name='L55'></a><a href='#L55'>55</a>
-<a name='L56'></a><a href='#L56'>56</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
+<a name='L56'></a><a href='#L56'>56</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -163,26 +161,28 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Component, DestroyRef, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" >import { Component, DestroyRef, inject } from '@angular/core';</span>
+<span class="cstat-no" title="statement not covered" >import { takeUntilDestroyed } from '@angular/core/rxjs-interop';</span>
+<span class="cstat-no" title="statement not covered" >import { FormBuilder, Validators } from '@angular/forms';</span>
+<span class="cstat-no" title="statement not covered" >import { Router } from '@angular/router';</span>
 import { SessionInformation } from 'src/app/core/models/sessionInformation.interface';
-import { SessionService } from 'src/app/core/service/session.service';
+<span class="cstat-no" title="statement not covered" >import { SessionService } from 'src/app/core/service/session.service';</span>
 import { LoginRequest } from '../../core/models/loginRequest.interface';
-import { AuthService } from '../../core/service/auth.service';
-import {MaterialModule} from "../../shared/material.module";
-import { FlexModule } from '@angular/flex-layout';
+<span class="cstat-no" title="statement not covered" >import { AuthService } from '../../core/service/auth.service';</span>
+<span class="cstat-no" title="statement not covered" >import {MaterialModule} from "../../shared/material.module";</span>
+<span class="cstat-no" title="statement not covered" >import { FlexModule } from '@angular/flex-layout';</span>
 &nbsp;
 @Component({
   selector: 'app-login',
@@ -190,17 +190,17 @@ import { FlexModule } from '@angular/flex-layout';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
-export class LoginComponent {
-  private authService = inject(AuthService);
-  private fb = inject(FormBuilder);
-  private router = inject(Router);
-  private sessionService = inject(SessionService);
-  private destroyRef = inject(DestroyRef);
+export <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >class <span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >L</span>oginComponent </span>{</span></span>
+  private <span class="cstat-no" title="statement not covered" >authService = inject(AuthService);</span>
+  private <span class="cstat-no" title="statement not covered" >fb = inject(FormBuilder);</span>
+  private <span class="cstat-no" title="statement not covered" >router = inject(Router);</span>
+  private <span class="cstat-no" title="statement not covered" >sessionService = inject(SessionService);</span>
+  private <span class="cstat-no" title="statement not covered" >destroyRef = inject(DestroyRef);</span>
 &nbsp;
-  public hide = true;
-  public onError = false;
+  public <span class="cstat-no" title="statement not covered" >hide = true;</span>
+  public <span class="cstat-no" title="statement not covered" >onError = false;</span>
 &nbsp;
-  public form = this.fb.group({
+  public <span class="cstat-no" title="statement not covered" >form = this.fb.group({</span>
     email: [
       '',
       [
@@ -217,14 +217,14 @@ export class LoginComponent {
     ]
   });
 &nbsp;
-  public submit(): void {
-    const loginRequest = this.form.value as LoginRequest;
-    this.authService.login(loginRequest).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (response: SessionInformation) =&gt; {
-        this.sessionService.logIn(response);
-        this.router.navigate(['/sessions']);
+  public <span class="fstat-no" title="function not covered" >submit(</span>): void {
+    const loginRequest = <span class="cstat-no" title="statement not covered" >this.form.value as LoginRequest;</span>
+<span class="cstat-no" title="statement not covered" >    this.authService.login(loginRequest).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({</span>
+      next: <span class="fstat-no" title="function not covered" >(r</span>esponse: SessionInformation) =&gt; {
+<span class="cstat-no" title="statement not covered" >        this.sessionService.logIn(response);</span>
+<span class="cstat-no" title="statement not covered" >        this.router.navigate(['/sessions']);</span>
       },
-      error: error =&gt; this.onError = true,
+      error: <span class="fstat-no" title="function not covered" >error </span>=&gt; <span class="cstat-no" title="statement not covered" >this.onError = true,</span>
     });
   }
 }
@@ -235,7 +235,7 @@ export class LoginComponent {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T11:53:29.085Z
+                at 2026-12-18T15:26:16.944Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

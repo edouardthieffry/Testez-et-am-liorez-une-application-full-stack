@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>8/8</span>
+                <span class='fraction'>0/8</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>0/3</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>0/7</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line low'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -87,8 +87,8 @@
 <a name='L22'></a><a href='#L22'>22</a>
 <a name='L23'></a><a href='#L23'>23</a>
 <a name='L24'></a><a href='#L24'>24</a>
-<a name='L25'></a><a href='#L25'>25</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
+<a name='L25'></a><a href='#L25'>25</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -97,22 +97,22 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" >import { HttpClient } from '@angular/common/http';</span>
+<span class="cstat-no" title="statement not covered" >import { Injectable } from '@angular/core';</span>
 import { Observable } from 'rxjs';
 import { LoginRequest } from '../models/loginRequest.interface';
 import { RegisterRequest } from '../models/registerRequest.interface';
@@ -121,18 +121,18 @@ import { SessionInformation } from 'src/app/core/models/sessionInformation.inter
 @Injectable({
   providedIn: 'root'
 })
-export class AuthService {
+export class <span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >AuthService </span>{</span>
 &nbsp;
-  private pathService = '/api/auth';
+  private <span class="cstat-no" title="statement not covered" >pathService = '/api/auth';</span>
 &nbsp;
-  constructor(private httpClient: HttpClient) { }
+<span class="fstat-no" title="function not covered" >  constructor(private <span class="cstat-no" title="statement not covered" >h</span>ttpClient: H</span>ttpClient) { }
 &nbsp;
-  public register(registerRequest: RegisterRequest): Observable&lt;void&gt; {
-    return this.httpClient.post&lt;void&gt;(`${this.pathService}/register`, registerRequest);
+  public <span class="fstat-no" title="function not covered" >register(</span>registerRequest: RegisterRequest): Observable&lt;void&gt; {
+<span class="cstat-no" title="statement not covered" >    return this.httpClient.post&lt;void&gt;(`${this.pathService}/register`, registerRequest);</span>
   }
 &nbsp;
-  public login(loginRequest: LoginRequest): Observable&lt;SessionInformation&gt; {
-    return this.httpClient.post&lt;SessionInformation&gt;(`${this.pathService}/login`, loginRequest);
+  public <span class="fstat-no" title="function not covered" >login(</span>loginRequest: LoginRequest): Observable&lt;SessionInformation&gt; {
+<span class="cstat-no" title="statement not covered" >    return this.httpClient.post&lt;SessionInformation&gt;(`${this.pathService}/login`, loginRequest);</span>
   }
 }
 &nbsp;</pre></td></tr></table></pre>
@@ -142,7 +142,7 @@ export class AuthService {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T11:53:29.085Z
+                at 2026-12-18T15:26:16.944Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

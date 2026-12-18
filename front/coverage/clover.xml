@@ -1,222 +1,258 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1797595650978" clover="3.2.0">
-  <project timestamp="1797595650978" name="All files">
-    <metrics statements="355" coveredstatements="309" conditionals="88" coveredconditionals="71" methods="88" coveredmethods="74" elements="531" coveredelements="454" complexity="0" loc="355" ncloc="355" packages="13" files="28" classes="28"/>
-    <package name="src">
+<coverage generated="1797608079274" clover="3.2.0">
+  <project timestamp="1797608079274" name="All files">
+    <metrics statements="355" coveredstatements="346" conditionals="88" coveredconditionals="79" methods="88" coveredmethods="84" elements="531" coveredelements="509" complexity="0" loc="355" ncloc="355" packages="16" files="40" classes="40"/>
+    <package name="front">
+      <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="cypress.config.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/cypress.config.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="jest.config.js" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/jest.config.js">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="setup-jest.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/setup-jest.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="test-config.helper.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/test-config.helper.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+    </package>
+    <package name="front.src">
       <metrics statements="2" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
       <file name="main.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/main.ts">
         <metrics statements="2" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="5" count="26" type="stmt"/>
+        <line num="5" count="50" type="stmt"/>
         <line num="6" count="0" type="stmt"/>
       </file>
     </package>
-    <package name="src.app">
+    <package name="front.src.app">
       <metrics statements="23" coveredstatements="23" conditionals="4" coveredconditionals="4" methods="4" coveredmethods="4"/>
       <file name="app.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/app.component.html">
         <metrics statements="14" coveredstatements="14" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
-        <line num="3" count="26" type="stmt"/>
-        <line num="4" count="1772" type="cond" truecount="2" falsecount="0"/>
-        <line num="6" count="13" type="stmt"/>
-        <line num="7" count="13" type="stmt"/>
-        <line num="8" count="13" type="stmt"/>
-        <line num="9" count="13" type="stmt"/>
-        <line num="10" count="26" type="stmt"/>
-        <line num="12" count="30" type="stmt"/>
-        <line num="13" count="30" type="stmt"/>
-        <line num="14" count="30" type="stmt"/>
-        <line num="16" count="26" type="stmt"/>
-        <line num="17" count="26" type="stmt"/>
-        <line num="18" count="26" type="stmt"/>
-        <line num="20" count="26" type="stmt"/>
+        <line num="3" count="50" type="stmt"/>
+        <line num="4" count="3694" type="cond" truecount="2" falsecount="0"/>
+        <line num="6" count="28" type="stmt"/>
+        <line num="7" count="28" type="stmt"/>
+        <line num="8" count="28" type="stmt"/>
+        <line num="9" count="28" type="stmt"/>
+        <line num="10" count="50" type="stmt"/>
+        <line num="12" count="57" type="stmt"/>
+        <line num="13" count="57" type="stmt"/>
+        <line num="14" count="57" type="stmt"/>
+        <line num="16" count="50" type="stmt"/>
+        <line num="17" count="50" type="stmt"/>
+        <line num="18" count="50" type="stmt"/>
+        <line num="20" count="50" type="stmt"/>
       </file>
       <file name="app.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/app.component.ts">
         <metrics statements="7" coveredstatements="7" conditionals="2" coveredconditionals="2" methods="3" coveredmethods="3"/>
-        <line num="15" count="52" type="cond" truecount="2" falsecount="0"/>
-        <line num="16" count="26" type="stmt"/>
-        <line num="17" count="26" type="stmt"/>
-        <line num="18" count="26" type="stmt"/>
-        <line num="21" count="886" type="stmt"/>
-        <line num="25" count="4" type="stmt"/>
-        <line num="26" count="4" type="stmt"/>
+        <line num="15" count="100" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="50" type="stmt"/>
+        <line num="17" count="50" type="stmt"/>
+        <line num="18" count="50" type="stmt"/>
+        <line num="21" count="1847" type="stmt"/>
+        <line num="25" count="6" type="stmt"/>
+        <line num="26" count="6" type="stmt"/>
       </file>
       <file name="app.config.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/app.config.ts">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="7" count="26" type="stmt"/>
+        <line num="7" count="50" type="stmt"/>
       </file>
       <file name="app.routes.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/app.routes.ts">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="12" count="26" type="stmt"/>
+        <line num="12" count="50" type="stmt"/>
       </file>
     </package>
-    <package name="src.app.components.me">
-      <metrics statements="34" coveredstatements="1" conditionals="6" coveredconditionals="0" methods="8" coveredmethods="1"/>
+    <package name="front.src.app.components.me">
+      <metrics statements="34" coveredstatements="34" conditionals="6" coveredconditionals="6" methods="8" coveredmethods="8"/>
       <file name="me.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/components/me/me.component.html">
-        <metrics statements="21" coveredstatements="0" conditionals="4" coveredconditionals="0" methods="2" coveredmethods="0"/>
-        <line num="5" count="0" type="stmt"/>
-        <line num="6" count="0" type="stmt"/>
-        <line num="7" count="0" type="stmt"/>
-        <line num="8" count="0" type="stmt"/>
-        <line num="10" count="0" type="stmt"/>
-        <line num="11" count="0" type="stmt"/>
-        <line num="12" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="14" count="0" type="stmt"/>
-        <line num="15" count="0" type="stmt"/>
-        <line num="16" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="17" count="0" type="stmt"/>
-        <line num="18" count="0" type="stmt"/>
-        <line num="20" count="0" type="stmt"/>
-        <line num="21" count="0" type="stmt"/>
-        <line num="22" count="0" type="stmt"/>
-        <line num="23" count="0" type="stmt"/>
-        <line num="25" count="0" type="stmt"/>
-        <line num="28" count="0" type="stmt"/>
-        <line num="29" count="0" type="stmt"/>
-        <line num="31" count="0" type="stmt"/>
-        <line num="35" count="0" type="stmt"/>
+        <metrics statements="21" coveredstatements="21" conditionals="4" coveredconditionals="4" methods="2" coveredmethods="2"/>
+        <line num="5" count="6" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="7" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="10" count="6" type="stmt"/>
+        <line num="11" count="6" type="stmt"/>
+        <line num="12" count="32" type="cond" truecount="2" falsecount="0"/>
+        <line num="14" count="23" type="stmt"/>
+        <line num="15" count="23" type="stmt"/>
+        <line num="16" count="18" type="cond" truecount="2" falsecount="0"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="5" type="stmt"/>
+        <line num="20" count="4" type="stmt"/>
+        <line num="21" count="4" type="stmt"/>
+        <line num="22" count="4" type="stmt"/>
+        <line num="23" count="4" type="stmt"/>
+        <line num="25" count="4" type="stmt"/>
+        <line num="28" count="23" type="stmt"/>
+        <line num="29" count="23" type="stmt"/>
+        <line num="31" count="5" type="stmt"/>
+        <line num="35" count="6" type="stmt"/>
       </file>
       <file name="me.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/components/me/me.component.ts">
-        <metrics statements="13" coveredstatements="1" conditionals="2" coveredconditionals="0" methods="6" coveredmethods="1"/>
-        <line num="18" count="26" type="cond" truecount="0" falsecount="2"/>
-        <line num="19" count="0" type="stmt"/>
-        <line num="20" count="0" type="stmt"/>
-        <line num="21" count="0" type="stmt"/>
-        <line num="22" count="0" type="stmt"/>
-        <line num="23" count="0" type="stmt"/>
-        <line num="27" count="0" type="stmt"/>
-        <line num="30" count="0" type="stmt"/>
-        <line num="34" count="0" type="stmt"/>
-        <line num="38" count="0" type="stmt"/>
-        <line num="42" count="0" type="stmt"/>
-        <line num="45" count="0" type="stmt"/>
-        <line num="46" count="0" type="stmt"/>
+        <metrics statements="13" coveredstatements="13" conditionals="2" coveredconditionals="2" methods="6" coveredmethods="6"/>
+        <line num="18" count="56" type="cond" truecount="2" falsecount="0"/>
+        <line num="19" count="6" type="stmt"/>
+        <line num="20" count="6" type="stmt"/>
+        <line num="21" count="6" type="stmt"/>
+        <line num="22" count="6" type="stmt"/>
+        <line num="23" count="6" type="stmt"/>
+        <line num="27" count="6" type="stmt"/>
+        <line num="30" count="5" type="stmt"/>
+        <line num="34" count="1" type="stmt"/>
+        <line num="38" count="2" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
       </file>
     </package>
-    <package name="src.app.core.service">
-      <metrics statements="36" coveredstatements="32" conditionals="10" coveredconditionals="8" methods="26" coveredmethods="23"/>
+    <package name="front.src.app.core.models">
+      <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="loginRequest.interface.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/models/loginRequest.interface.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="registerRequest.interface.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/models/registerRequest.interface.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="session.interface.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/models/session.interface.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="sessionInformation.interface.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/models/sessionInformation.interface.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="teacher.interface.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/models/teacher.interface.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="user.interface.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/models/user.interface.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+    </package>
+    <package name="front.src.app.core.service">
+      <metrics statements="36" coveredstatements="36" conditionals="10" coveredconditionals="10" methods="26" coveredmethods="26"/>
       <file name="auth.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/auth.service.ts">
         <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
-        <line num="11" count="52" type="cond" truecount="2" falsecount="0"/>
-        <line num="13" count="26" type="stmt"/>
-        <line num="15" count="26" type="stmt"/>
-        <line num="18" count="2" type="stmt"/>
-        <line num="22" count="14" type="stmt"/>
+        <line num="11" count="100" type="cond" truecount="2" falsecount="0"/>
+        <line num="13" count="50" type="stmt"/>
+        <line num="15" count="50" type="stmt"/>
+        <line num="18" count="4" type="stmt"/>
+        <line num="22" count="30" type="stmt"/>
       </file>
       <file name="session-api.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/session-api.service.ts">
         <metrics statements="10" coveredstatements="10" conditionals="2" coveredconditionals="2" methods="9" coveredmethods="9"/>
-        <line num="9" count="39" type="cond" truecount="2" falsecount="0"/>
-        <line num="11" count="13" type="stmt"/>
-        <line num="13" count="13" type="stmt"/>
-        <line num="17" count="16" type="stmt"/>
-        <line num="21" count="5" type="stmt"/>
-        <line num="25" count="1" type="stmt"/>
-        <line num="29" count="1" type="stmt"/>
-        <line num="33" count="1" type="stmt"/>
-        <line num="37" count="1" type="stmt"/>
-        <line num="41" count="1" type="stmt"/>
+        <line num="9" count="78" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="28" type="stmt"/>
+        <line num="13" count="28" type="stmt"/>
+        <line num="17" count="35" type="stmt"/>
+        <line num="21" count="10" type="stmt"/>
+        <line num="25" count="2" type="stmt"/>
+        <line num="29" count="2" type="stmt"/>
+        <line num="33" count="2" type="stmt"/>
+        <line num="37" count="2" type="stmt"/>
+        <line num="41" count="2" type="stmt"/>
       </file>
       <file name="session.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/session.service.ts">
         <metrics statements="11" coveredstatements="11" conditionals="2" coveredconditionals="2" methods="5" coveredmethods="5"/>
-        <line num="8" count="52" type="cond" truecount="2" falsecount="0"/>
-        <line num="10" count="26" type="stmt"/>
-        <line num="13" count="26" type="stmt"/>
-        <line num="16" count="886" type="stmt"/>
-        <line num="20" count="13" type="stmt"/>
-        <line num="21" count="13" type="stmt"/>
-        <line num="22" count="13" type="stmt"/>
-        <line num="26" count="4" type="stmt"/>
-        <line num="27" count="4" type="stmt"/>
-        <line num="28" count="4" type="stmt"/>
-        <line num="32" count="17" type="stmt"/>
-      </file>
-      <file name="teacher.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/teacher.service.ts">
-        <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
-        <line num="9" count="30" type="cond" truecount="2" falsecount="0"/>
-        <line num="11" count="4" type="stmt"/>
-        <line num="13" count="4" type="stmt"/>
-        <line num="16" count="2" type="stmt"/>
-        <line num="20" count="4" type="stmt"/>
-      </file>
-      <file name="user.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/user.service.ts">
-        <metrics statements="5" coveredstatements="1" conditionals="2" coveredconditionals="0" methods="4" coveredmethods="1"/>
-        <line num="9" count="26" type="cond" truecount="0" falsecount="2"/>
-        <line num="11" count="0" type="stmt"/>
-        <line num="13" count="0" type="stmt"/>
-        <line num="16" count="0" type="stmt"/>
-        <line num="20" count="0" type="stmt"/>
-      </file>
-    </package>
-    <package name="src.app.guards">
-      <metrics statements="14" coveredstatements="12" conditionals="8" coveredconditionals="7" methods="6" coveredmethods="6"/>
-      <file name="auth.guard.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/guards/auth.guard.ts">
-        <metrics statements="7" coveredstatements="7" conditionals="4" coveredconditionals="4" methods="3" coveredmethods="3"/>
-        <line num="6" count="43" type="cond" truecount="2" falsecount="0"/>
-        <line num="9" count="17" type="stmt"/>
-        <line num="10" count="17" type="stmt"/>
-        <line num="15" count="17" type="cond" truecount="2" falsecount="0"/>
-        <line num="16" count="4" type="stmt"/>
-        <line num="17" count="4" type="stmt"/>
-        <line num="19" count="13" type="stmt"/>
-      </file>
-      <file name="unauth.guard.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/guards/unauth.guard.ts">
-        <metrics statements="7" coveredstatements="5" conditionals="4" coveredconditionals="3" methods="3" coveredmethods="3"/>
-        <line num="6" count="52" type="cond" truecount="2" falsecount="0"/>
-        <line num="9" count="26" type="stmt"/>
-        <line num="10" count="26" type="stmt"/>
-        <line num="15" count="31" type="cond" truecount="1" falsecount="1"/>
-        <line num="16" count="0" type="stmt"/>
-        <line num="17" count="0" type="stmt"/>
-        <line num="19" count="31" type="stmt"/>
-      </file>
-    </package>
-    <package name="src.app.interceptors">
-      <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
-      <file name="customJwtInterceptorFn.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/interceptors/customJwtInterceptorFn.ts">
-        <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
-        <line num="7" count="48" type="stmt"/>
-        <line num="8" count="48" type="cond" truecount="2" falsecount="0"/>
-        <line num="9" count="32" type="stmt"/>
-        <line num="15" count="48" type="stmt"/>
-      </file>
-    </package>
-    <package name="src.app.pages.login">
-      <metrics statements="29" coveredstatements="29" conditionals="8" coveredconditionals="6" methods="6" coveredmethods="5"/>
-      <file name="login.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/login/login.component.html">
-        <metrics statements="15" coveredstatements="15" conditionals="6" coveredconditionals="4" methods="2" coveredmethods="1"/>
-        <line num="4" count="28" type="stmt"/>
-        <line num="5" count="28" type="stmt"/>
-        <line num="6" count="992" type="stmt"/>
-        <line num="8" count="28" type="stmt"/>
-        <line num="9" count="28" type="stmt"/>
-        <line num="10" count="28" type="stmt"/>
-        <line num="11" count="28" type="stmt"/>
-        <line num="12" count="992" type="cond" truecount="1" falsecount="1"/>
-        <line num="14" count="496" type="stmt"/>
-        <line num="16" count="1020" type="cond" truecount="1" falsecount="1"/>
-        <line num="19" count="28" type="stmt"/>
-        <line num="20" count="992" type="stmt"/>
-        <line num="21" count="992" type="cond" truecount="2" falsecount="0"/>
-        <line num="22" count="1" type="stmt"/>
-        <line num="26" count="28" type="stmt"/>
-      </file>
-      <file name="login.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/login/login.component.ts">
-        <metrics statements="14" coveredstatements="14" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
-        <line num="18" count="54" type="cond" truecount="2" falsecount="0"/>
-        <line num="19" count="28" type="stmt"/>
+        <line num="8" count="100" type="cond" truecount="2" falsecount="0"/>
+        <line num="10" count="50" type="stmt"/>
+        <line num="13" count="50" type="stmt"/>
+        <line num="16" count="1847" type="stmt"/>
         <line num="20" count="28" type="stmt"/>
         <line num="21" count="28" type="stmt"/>
         <line num="22" count="28" type="stmt"/>
-        <line num="23" count="28" type="stmt"/>
-        <line num="25" count="28" type="stmt"/>
-        <line num="26" count="28" type="stmt"/>
-        <line num="28" count="28" type="stmt"/>
-        <line num="46" count="14" type="stmt"/>
-        <line num="47" count="14" type="stmt"/>
-        <line num="49" count="13" type="stmt"/>
-        <line num="50" count="13" type="stmt"/>
-        <line num="52" count="1" type="stmt"/>
+        <line num="26" count="7" type="stmt"/>
+        <line num="27" count="7" type="stmt"/>
+        <line num="28" count="7" type="stmt"/>
+        <line num="32" count="35" type="stmt"/>
+      </file>
+      <file name="teacher.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/teacher.service.ts">
+        <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
+        <line num="9" count="58" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="8" type="stmt"/>
+        <line num="13" count="8" type="stmt"/>
+        <line num="16" count="4" type="stmt"/>
+        <line num="20" count="8" type="stmt"/>
+      </file>
+      <file name="user.service.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/core/service/user.service.ts">
+        <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
+        <line num="9" count="56" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="6" type="stmt"/>
+        <line num="13" count="6" type="stmt"/>
+        <line num="16" count="6" type="stmt"/>
+        <line num="20" count="2" type="stmt"/>
       </file>
     </package>
-    <package name="src.app.pages.not-found">
+    <package name="front.src.app.guards">
+      <metrics statements="14" coveredstatements="12" conditionals="8" coveredconditionals="7" methods="6" coveredmethods="6"/>
+      <file name="auth.guard.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/guards/auth.guard.ts">
+        <metrics statements="7" coveredstatements="7" conditionals="4" coveredconditionals="4" methods="3" coveredmethods="3"/>
+        <line num="6" count="84" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="34" type="stmt"/>
+        <line num="10" count="34" type="stmt"/>
+        <line num="15" count="41" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="6" type="stmt"/>
+        <line num="17" count="6" type="stmt"/>
+        <line num="19" count="35" type="stmt"/>
+      </file>
+      <file name="unauth.guard.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/guards/unauth.guard.ts">
+        <metrics statements="7" coveredstatements="5" conditionals="4" coveredconditionals="3" methods="3" coveredmethods="3"/>
+        <line num="6" count="100" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="50" type="stmt"/>
+        <line num="10" count="50" type="stmt"/>
+        <line num="15" count="59" type="cond" truecount="1" falsecount="1"/>
+        <line num="16" count="0" type="stmt"/>
+        <line num="17" count="0" type="stmt"/>
+        <line num="19" count="59" type="stmt"/>
+      </file>
+    </package>
+    <package name="front.src.app.interceptors">
+      <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+      <file name="customJwtInterceptorFn.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/interceptors/customJwtInterceptorFn.ts">
+        <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="7" count="109" type="stmt"/>
+        <line num="8" count="109" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="75" type="stmt"/>
+        <line num="15" count="109" type="stmt"/>
+      </file>
+    </package>
+    <package name="front.src.app.pages.login">
+      <metrics statements="29" coveredstatements="29" conditionals="8" coveredconditionals="6" methods="6" coveredmethods="5"/>
+      <file name="login.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/login/login.component.html">
+        <metrics statements="15" coveredstatements="15" conditionals="6" coveredconditionals="4" methods="2" coveredmethods="1"/>
+        <line num="4" count="53" type="stmt"/>
+        <line num="5" count="53" type="stmt"/>
+        <line num="6" count="2090" type="stmt"/>
+        <line num="8" count="53" type="stmt"/>
+        <line num="9" count="53" type="stmt"/>
+        <line num="10" count="53" type="stmt"/>
+        <line num="11" count="53" type="stmt"/>
+        <line num="12" count="2090" type="cond" truecount="1" falsecount="1"/>
+        <line num="14" count="1045" type="stmt"/>
+        <line num="16" count="2143" type="cond" truecount="1" falsecount="1"/>
+        <line num="19" count="53" type="stmt"/>
+        <line num="20" count="2090" type="stmt"/>
+        <line num="21" count="2090" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="2" type="stmt"/>
+        <line num="26" count="53" type="stmt"/>
+      </file>
+      <file name="login.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/login/login.component.ts">
+        <metrics statements="14" coveredstatements="14" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
+        <line num="18" count="103" type="cond" truecount="2" falsecount="0"/>
+        <line num="19" count="53" type="stmt"/>
+        <line num="20" count="53" type="stmt"/>
+        <line num="21" count="53" type="stmt"/>
+        <line num="22" count="53" type="stmt"/>
+        <line num="23" count="53" type="stmt"/>
+        <line num="25" count="53" type="stmt"/>
+        <line num="26" count="53" type="stmt"/>
+        <line num="28" count="53" type="stmt"/>
+        <line num="46" count="30" type="stmt"/>
+        <line num="47" count="30" type="stmt"/>
+        <line num="49" count="28" type="stmt"/>
+        <line num="50" count="28" type="stmt"/>
+        <line num="52" count="2" type="stmt"/>
+      </file>
+    </package>
+    <package name="front.src.app.pages.not-found">
       <metrics statements="3" coveredstatements="1" conditionals="2" coveredconditionals="0" methods="1" coveredmethods="1"/>
       <file name="not-found.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/not-found/not-found.component.html">
         <metrics statements="2" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
@@ -225,259 +261,268 @@
       </file>
       <file name="not-found.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/not-found/not-found.component.ts">
         <metrics statements="1" coveredstatements="1" conditionals="2" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="8" count="26" type="cond" truecount="0" falsecount="2"/>
+        <line num="8" count="50" type="cond" truecount="0" falsecount="2"/>
       </file>
     </package>
-    <package name="src.app.pages.register">
+    <package name="front.src.app.pages.register">
       <metrics statements="30" coveredstatements="30" conditionals="4" coveredconditionals="4" methods="5" coveredmethods="5"/>
       <file name="register.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/register/register.component.html">
         <metrics statements="19" coveredstatements="19" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
-        <line num="4" count="3" type="stmt"/>
-        <line num="5" count="3" type="stmt"/>
-        <line num="6" count="304" type="stmt"/>
-        <line num="8" count="3" type="stmt"/>
-        <line num="9" count="3" type="stmt"/>
-        <line num="10" count="3" type="stmt"/>
-        <line num="11" count="3" type="stmt"/>
-        <line num="12" count="3" type="stmt"/>
-        <line num="13" count="3" type="stmt"/>
-        <line num="14" count="3" type="stmt"/>
-        <line num="15" count="3" type="stmt"/>
-        <line num="16" count="3" type="stmt"/>
-        <line num="17" count="3" type="stmt"/>
-        <line num="18" count="3" type="stmt"/>
-        <line num="20" count="3" type="stmt"/>
-        <line num="21" count="304" type="stmt"/>
-        <line num="22" count="304" type="cond" truecount="2" falsecount="0"/>
-        <line num="23" count="1" type="stmt"/>
-        <line num="27" count="3" type="stmt"/>
+        <line num="4" count="6" type="stmt"/>
+        <line num="5" count="6" type="stmt"/>
+        <line num="6" count="608" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="9" count="6" type="stmt"/>
+        <line num="10" count="6" type="stmt"/>
+        <line num="11" count="6" type="stmt"/>
+        <line num="12" count="6" type="stmt"/>
+        <line num="13" count="6" type="stmt"/>
+        <line num="14" count="6" type="stmt"/>
+        <line num="15" count="6" type="stmt"/>
+        <line num="16" count="6" type="stmt"/>
+        <line num="17" count="6" type="stmt"/>
+        <line num="18" count="6" type="stmt"/>
+        <line num="20" count="6" type="stmt"/>
+        <line num="21" count="608" type="stmt"/>
+        <line num="22" count="608" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="2" type="stmt"/>
+        <line num="27" count="6" type="stmt"/>
       </file>
       <file name="register.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/register/register.component.ts">
         <metrics statements="11" coveredstatements="11" conditionals="2" coveredconditionals="2" methods="4" coveredmethods="4"/>
-        <line num="15" count="29" type="cond" truecount="2" falsecount="0"/>
-        <line num="16" count="3" type="stmt"/>
-        <line num="17" count="3" type="stmt"/>
-        <line num="18" count="3" type="stmt"/>
-        <line num="19" count="3" type="stmt"/>
-        <line num="20" count="3" type="stmt"/>
-        <line num="22" count="3" type="stmt"/>
-        <line num="58" count="2" type="stmt"/>
-        <line num="59" count="2" type="stmt"/>
-        <line num="60" count="1" type="stmt"/>
-        <line num="61" count="1" type="stmt"/>
+        <line num="15" count="56" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="6" type="stmt"/>
+        <line num="17" count="6" type="stmt"/>
+        <line num="18" count="6" type="stmt"/>
+        <line num="19" count="6" type="stmt"/>
+        <line num="20" count="6" type="stmt"/>
+        <line num="22" count="6" type="stmt"/>
+        <line num="58" count="4" type="stmt"/>
+        <line num="59" count="4" type="stmt"/>
+        <line num="60" count="2" type="stmt"/>
+        <line num="61" count="2" type="stmt"/>
       </file>
     </package>
-    <package name="src.app.pages.sessions.components.detail">
+    <package name="front.src.app.pages.sessions.components.detail">
       <metrics statements="83" coveredstatements="80" conditionals="16" coveredconditionals="13" methods="18" coveredmethods="16"/>
       <file name="detail.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/detail/detail.component.html">
         <metrics statements="52" coveredstatements="52" conditionals="8" coveredconditionals="8" methods="4" coveredmethods="3"/>
-        <line num="1" count="2" type="stmt"/>
-        <line num="2" count="30" type="cond" truecount="2" falsecount="0"/>
-        <line num="7" count="2" type="stmt"/>
-        <line num="8" count="2" type="stmt"/>
-        <line num="9" count="2" type="stmt"/>
-        <line num="10" count="28" type="stmt"/>
-        <line num="11" count="2" type="stmt"/>
-        <line num="12" count="2" type="stmt"/>
-        <line num="13" count="26" type="cond" truecount="2" falsecount="0"/>
-        <line num="14" count="2" type="stmt"/>
-        <line num="15" count="1" type="stmt"/>
-        <line num="16" count="1" type="stmt"/>
-        <line num="17" count="1" type="stmt"/>
-        <line num="18" count="2" type="stmt"/>
-        <line num="19" count="1" type="stmt"/>
-        <line num="20" count="20" type="cond" truecount="2" falsecount="0"/>
-        <line num="21" count="1" type="stmt"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="26" count="1" type="stmt"/>
-        <line num="27" count="1" type="stmt"/>
-        <line num="28" count="1" type="stmt"/>
-        <line num="29" count="1" type="stmt"/>
-        <line num="30" count="2" type="stmt"/>
-        <line num="33" count="2" type="stmt"/>
-        <line num="35" count="2" type="stmt"/>
-        <line num="36" count="2" type="stmt"/>
-        <line num="37" count="2" type="stmt"/>
-        <line num="39" count="1" type="stmt"/>
-        <line num="43" count="2" type="stmt"/>
-        <line num="44" count="26" type="cond" truecount="2" falsecount="0"/>
-        <line num="47" count="2" type="stmt"/>
-        <line num="48" count="2" type="stmt"/>
-        <line num="49" count="24" type="stmt"/>
-        <line num="52" count="2" type="stmt"/>
-        <line num="54" count="2" type="stmt"/>
-        <line num="55" count="2" type="stmt"/>
-        <line num="60" count="2" type="stmt"/>
-        <line num="64" count="2" type="stmt"/>
-        <line num="65" count="28" type="stmt"/>
-        <line num="66" count="2" type="stmt"/>
-        <line num="68" count="2" type="stmt"/>
-        <line num="69" count="28" type="stmt"/>
-        <line num="71" count="2" type="stmt"/>
-        <line num="73" count="2" type="stmt"/>
-        <line num="74" count="28" type="stmt"/>
-        <line num="75" count="2" type="stmt"/>
-        <line num="76" count="2" type="stmt"/>
-        <line num="84" count="28" type="stmt"/>
-        <line num="85" count="2" type="stmt"/>
-        <line num="87" count="28" type="stmt"/>
-        <line num="91" count="2" type="stmt"/>
-        <line num="93" count="2" type="stmt"/>
-      </file>
-      <file name="detail.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/detail/detail.component.ts">
-        <metrics statements="31" coveredstatements="28" conditionals="8" coveredconditionals="5" methods="14" coveredmethods="13"/>
-        <line num="20" count="28" type="cond" truecount="2" falsecount="0"/>
-        <line num="23" count="2" type="stmt"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="28" count="2" type="stmt"/>
-        <line num="29" count="2" type="stmt"/>
-        <line num="30" count="2" type="stmt"/>
-        <line num="31" count="2" type="stmt"/>
-        <line num="32" count="2" type="stmt"/>
-        <line num="33" count="2" type="stmt"/>
-        <line num="34" count="2" type="stmt"/>
-        <line num="37" count="2" type="stmt"/>
-        <line num="38" count="2" type="stmt"/>
-        <line num="40" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="41" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="47" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="48" count="0" type="stmt"/>
-        <line num="49" count="0" type="stmt"/>
-        <line num="52" count="2" type="stmt"/>
-        <line num="56" count="0" type="stmt"/>
-        <line num="60" count="1" type="stmt"/>
-        <line num="64" count="1" type="stmt"/>
-        <line num="65" count="1" type="stmt"/>
-        <line num="71" count="1" type="stmt"/>
-        <line num="74" count="1" type="stmt"/>
-        <line num="78" count="1" type="stmt"/>
-        <line num="81" count="1" type="stmt"/>
-        <line num="85" count="4" type="stmt"/>
-        <line num="89" count="4" type="stmt"/>
-        <line num="90" count="4" type="stmt"/>
-        <line num="91" count="4" type="stmt"/>
-        <line num="94" count="4" type="stmt"/>
-      </file>
-    </package>
-    <package name="src.app.pages.sessions.components.form">
-      <metrics statements="61" coveredstatements="60" conditionals="20" coveredconditionals="19" methods="9" coveredmethods="9"/>
-      <file name="form.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/form/form.component.html">
-        <metrics statements="32" coveredstatements="32" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
-        <line num="6" count="2" type="stmt"/>
-        <line num="7" count="2" type="stmt"/>
-        <line num="8" count="304" type="cond" truecount="2" falsecount="0"/>
-        <line num="9" count="1" type="stmt"/>
-        <line num="10" count="2" type="stmt"/>
-        <line num="11" count="1" type="stmt"/>
-        <line num="14" count="2" type="stmt"/>
-        <line num="15" count="304" type="cond" truecount="2" falsecount="0"/>
+        <line num="1" count="4" type="stmt"/>
+        <line num="2" count="60" type="cond" truecount="2" falsecount="0"/>
+        <line num="7" count="4" type="stmt"/>
+        <line num="8" count="4" type="stmt"/>
+        <line num="9" count="4" type="stmt"/>
+        <line num="10" count="56" type="stmt"/>
+        <line num="11" count="4" type="stmt"/>
+        <line num="12" count="4" type="stmt"/>
+        <line num="13" count="52" type="cond" truecount="2" falsecount="0"/>
+        <line num="14" count="4" type="stmt"/>
+        <line num="15" count="2" type="stmt"/>
+        <line num="16" count="2" type="stmt"/>
         <line num="17" count="2" type="stmt"/>
-        <line num="20" count="302" type="stmt"/>
-        <line num="21" count="4" type="stmt"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="25" count="2" type="stmt"/>
-        <line num="26" count="2" type="stmt"/>
-        <line num="28" count="2" type="stmt"/>
-        <line num="29" count="2" type="stmt"/>
-        <line num="30" count="2" type="stmt"/>
-        <line num="32" count="2" type="stmt"/>
-        <line num="33" count="2" type="stmt"/>
-        <line num="34" count="304" type="stmt"/>
-        <line num="35" count="147" type="stmt"/>
-        <line num="36" count="296" type="stmt"/>
-        <line num="37" count="2" type="stmt"/>
-        <line num="40" count="2" type="stmt"/>
-        <line num="42" count="2" type="stmt"/>
-        <line num="43" count="2" type="stmt"/>
-        <line num="49" count="2" type="stmt"/>
-        <line num="51" count="2" type="stmt"/>
-        <line num="56" count="302" type="stmt"/>
-        <line num="58" count="2" type="stmt"/>
-        <line num="62" count="2" type="stmt"/>
-        <line num="65" count="2" type="stmt"/>
-      </file>
-      <file name="form.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/form/form.component.ts">
-        <metrics statements="29" coveredstatements="28" conditionals="16" coveredconditionals="15" methods="8" coveredmethods="8"/>
-        <line num="20" count="28" type="cond" truecount="2" falsecount="0"/>
+        <line num="18" count="4" type="stmt"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="20" count="40" type="cond" truecount="2" falsecount="0"/>
         <line num="21" count="2" type="stmt"/>
-        <line num="22" count="2" type="stmt"/>
-        <line num="23" count="2" type="stmt"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="25" count="2" type="stmt"/>
+        <line num="24" count="4" type="stmt"/>
         <line num="26" count="2" type="stmt"/>
         <line num="27" count="2" type="stmt"/>
         <line num="28" count="2" type="stmt"/>
-        <line num="30" count="2" type="stmt"/>
-        <line num="32" count="2" type="stmt"/>
-        <line num="36" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="37" count="0" type="stmt"/>
-        <line num="39" count="2" type="stmt"/>
-        <line num="40" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="41" count="1" type="stmt"/>
-        <line num="42" count="1" type="stmt"/>
-        <line num="43" count="1" type="stmt"/>
-        <line num="46" count="1" type="stmt"/>
-        <line num="48" count="1" type="stmt"/>
-        <line num="53" count="2" type="stmt"/>
-        <line num="55" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="56" count="1" type="stmt"/>
-        <line num="59" count="1" type="stmt"/>
-        <line num="61" count="1" type="stmt"/>
-        <line num="64" count="1" type="stmt"/>
-        <line num="69" count="2" type="stmt"/>
-        <line num="93" count="2" type="stmt"/>
-        <line num="94" count="2" type="stmt"/>
-      </file>
-    </package>
-    <package name="src.app.pages.sessions.components.list">
-      <metrics statements="34" coveredstatements="34" conditionals="6" coveredconditionals="6" methods="2" coveredmethods="2"/>
-      <file name="list.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/list/list.component.html">
-        <metrics statements="29" coveredstatements="29" conditionals="4" coveredconditionals="4" methods="0" coveredmethods="0"/>
-        <line num="4" count="16" type="stmt"/>
-        <line num="5" count="90" type="cond" truecount="2" falsecount="0"/>
-        <line num="7" count="15" type="stmt"/>
-        <line num="8" count="15" type="stmt"/>
-        <line num="9" count="15" type="stmt"/>
-        <line num="11" count="16" type="stmt"/>
-        <line num="12" count="16" type="stmt"/>
-        <line num="13" count="106" type="stmt"/>
-        <line num="16" count="15" type="stmt"/>
-        <line num="17" count="5" type="stmt"/>
-        <line num="18" count="15" type="stmt"/>
-        <line num="20" count="5" type="stmt"/>
-        <line num="21" count="5" type="stmt"/>
-        <line num="22" count="5" type="stmt"/>
-        <line num="23" count="5" type="stmt"/>
-        <line num="25" count="5" type="stmt"/>
-        <line num="26" count="15" type="stmt"/>
-        <line num="28" count="5" type="stmt"/>
-        <line num="30" count="10" type="stmt"/>
-        <line num="31" count="5" type="stmt"/>
-        <line num="32" count="5" type="stmt"/>
-        <line num="33" count="5" type="stmt"/>
-        <line num="34" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="29" count="2" type="stmt"/>
+        <line num="30" count="4" type="stmt"/>
+        <line num="33" count="4" type="stmt"/>
         <line num="35" count="4" type="stmt"/>
         <line num="36" count="4" type="stmt"/>
         <line num="37" count="4" type="stmt"/>
+        <line num="39" count="2" type="stmt"/>
+        <line num="43" count="4" type="stmt"/>
+        <line num="44" count="52" type="cond" truecount="2" falsecount="0"/>
+        <line num="47" count="4" type="stmt"/>
+        <line num="48" count="4" type="stmt"/>
+        <line num="49" count="48" type="stmt"/>
+        <line num="52" count="4" type="stmt"/>
+        <line num="54" count="4" type="stmt"/>
+        <line num="55" count="4" type="stmt"/>
+        <line num="60" count="4" type="stmt"/>
+        <line num="64" count="4" type="stmt"/>
+        <line num="65" count="56" type="stmt"/>
+        <line num="66" count="4" type="stmt"/>
+        <line num="68" count="4" type="stmt"/>
+        <line num="69" count="56" type="stmt"/>
+        <line num="71" count="4" type="stmt"/>
+        <line num="73" count="4" type="stmt"/>
+        <line num="74" count="56" type="stmt"/>
+        <line num="75" count="4" type="stmt"/>
+        <line num="76" count="4" type="stmt"/>
+        <line num="84" count="56" type="stmt"/>
+        <line num="85" count="4" type="stmt"/>
+        <line num="87" count="56" type="stmt"/>
+        <line num="91" count="4" type="stmt"/>
+        <line num="93" count="4" type="stmt"/>
+      </file>
+      <file name="detail.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/detail/detail.component.ts">
+        <metrics statements="31" coveredstatements="28" conditionals="8" coveredconditionals="5" methods="14" coveredmethods="13"/>
+        <line num="20" count="54" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="4" type="stmt"/>
+        <line num="24" count="4" type="stmt"/>
+        <line num="28" count="4" type="stmt"/>
+        <line num="29" count="4" type="stmt"/>
+        <line num="30" count="4" type="stmt"/>
+        <line num="31" count="4" type="stmt"/>
+        <line num="32" count="4" type="stmt"/>
+        <line num="33" count="4" type="stmt"/>
+        <line num="34" count="4" type="stmt"/>
+        <line num="37" count="4" type="stmt"/>
         <line num="38" count="4" type="stmt"/>
-        <line num="41" count="5" type="stmt"/>
-        <line num="45" count="16" type="stmt"/>
+        <line num="40" count="4" type="cond" truecount="1" falsecount="1"/>
+        <line num="41" count="4" type="cond" truecount="1" falsecount="1"/>
+        <line num="47" count="4" type="cond" truecount="1" falsecount="1"/>
+        <line num="48" count="0" type="stmt"/>
+        <line num="49" count="0" type="stmt"/>
+        <line num="52" count="4" type="stmt"/>
+        <line num="56" count="0" type="stmt"/>
+        <line num="60" count="2" type="stmt"/>
+        <line num="64" count="2" type="stmt"/>
+        <line num="65" count="2" type="stmt"/>
+        <line num="71" count="2" type="stmt"/>
+        <line num="74" count="2" type="stmt"/>
+        <line num="78" count="2" type="stmt"/>
+        <line num="81" count="2" type="stmt"/>
+        <line num="85" count="8" type="stmt"/>
+        <line num="89" count="8" type="stmt"/>
+        <line num="90" count="8" type="stmt"/>
+        <line num="91" count="8" type="stmt"/>
+        <line num="94" count="8" type="stmt"/>
+      </file>
+    </package>
+    <package name="front.src.app.pages.sessions.components.form">
+      <metrics statements="61" coveredstatements="60" conditionals="20" coveredconditionals="19" methods="9" coveredmethods="9"/>
+      <file name="form.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/form/form.component.html">
+        <metrics statements="32" coveredstatements="32" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
+        <line num="6" count="4" type="stmt"/>
+        <line num="7" count="4" type="stmt"/>
+        <line num="8" count="608" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="2" type="stmt"/>
+        <line num="10" count="4" type="stmt"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="14" count="4" type="stmt"/>
+        <line num="15" count="608" type="cond" truecount="2" falsecount="0"/>
+        <line num="17" count="4" type="stmt"/>
+        <line num="20" count="604" type="stmt"/>
+        <line num="21" count="8" type="stmt"/>
+        <line num="24" count="4" type="stmt"/>
+        <line num="25" count="4" type="stmt"/>
+        <line num="26" count="4" type="stmt"/>
+        <line num="28" count="4" type="stmt"/>
+        <line num="29" count="4" type="stmt"/>
+        <line num="30" count="4" type="stmt"/>
+        <line num="32" count="4" type="stmt"/>
+        <line num="33" count="4" type="stmt"/>
+        <line num="34" count="608" type="stmt"/>
+        <line num="35" count="294" type="stmt"/>
+        <line num="36" count="592" type="stmt"/>
+        <line num="37" count="4" type="stmt"/>
+        <line num="40" count="4" type="stmt"/>
+        <line num="42" count="4" type="stmt"/>
+        <line num="43" count="4" type="stmt"/>
+        <line num="49" count="4" type="stmt"/>
+        <line num="51" count="4" type="stmt"/>
+        <line num="56" count="604" type="stmt"/>
+        <line num="58" count="4" type="stmt"/>
+        <line num="62" count="4" type="stmt"/>
+        <line num="65" count="4" type="stmt"/>
+      </file>
+      <file name="form.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/form/form.component.ts">
+        <metrics statements="29" coveredstatements="28" conditionals="16" coveredconditionals="15" methods="8" coveredmethods="8"/>
+        <line num="20" count="54" type="cond" truecount="2" falsecount="0"/>
+        <line num="21" count="4" type="stmt"/>
+        <line num="22" count="4" type="stmt"/>
+        <line num="23" count="4" type="stmt"/>
+        <line num="24" count="4" type="stmt"/>
+        <line num="25" count="4" type="stmt"/>
+        <line num="26" count="4" type="stmt"/>
+        <line num="27" count="4" type="stmt"/>
+        <line num="28" count="4" type="stmt"/>
+        <line num="30" count="4" type="stmt"/>
+        <line num="32" count="4" type="stmt"/>
+        <line num="36" count="4" type="cond" truecount="1" falsecount="1"/>
+        <line num="37" count="0" type="stmt"/>
+        <line num="39" count="4" type="stmt"/>
+        <line num="40" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="41" count="2" type="stmt"/>
+        <line num="42" count="2" type="stmt"/>
+        <line num="43" count="2" type="stmt"/>
+        <line num="46" count="2" type="stmt"/>
+        <line num="48" count="2" type="stmt"/>
+        <line num="53" count="4" type="stmt"/>
+        <line num="55" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="56" count="2" type="stmt"/>
+        <line num="59" count="2" type="stmt"/>
+        <line num="61" count="2" type="stmt"/>
+        <line num="64" count="2" type="stmt"/>
+        <line num="69" count="4" type="stmt"/>
+        <line num="93" count="4" type="stmt"/>
+        <line num="94" count="4" type="stmt"/>
+      </file>
+    </package>
+    <package name="front.src.app.pages.sessions.components.list">
+      <metrics statements="34" coveredstatements="34" conditionals="6" coveredconditionals="6" methods="2" coveredmethods="2"/>
+      <file name="list.component.html" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/list/list.component.html">
+        <metrics statements="29" coveredstatements="29" conditionals="4" coveredconditionals="4" methods="0" coveredmethods="0"/>
+        <line num="4" count="35" type="stmt"/>
+        <line num="5" count="196" type="cond" truecount="2" falsecount="0"/>
+        <line num="7" count="27" type="stmt"/>
+        <line num="8" count="27" type="stmt"/>
+        <line num="9" count="27" type="stmt"/>
+        <line num="11" count="35" type="stmt"/>
+        <line num="12" count="35" type="stmt"/>
+        <line num="13" count="231" type="stmt"/>
+        <line num="16" count="30" type="stmt"/>
+        <line num="17" count="10" type="stmt"/>
+        <line num="18" count="30" type="stmt"/>
+        <line num="20" count="10" type="stmt"/>
+        <line num="21" count="10" type="stmt"/>
+        <line num="22" count="10" type="stmt"/>
+        <line num="23" count="10" type="stmt"/>
+        <line num="25" count="10" type="stmt"/>
+        <line num="26" count="30" type="stmt"/>
+        <line num="28" count="10" type="stmt"/>
+        <line num="30" count="20" type="stmt"/>
+        <line num="31" count="10" type="stmt"/>
+        <line num="32" count="10" type="stmt"/>
+        <line num="33" count="10" type="stmt"/>
+        <line num="34" count="20" type="cond" truecount="2" falsecount="0"/>
+        <line num="35" count="8" type="stmt"/>
+        <line num="36" count="8" type="stmt"/>
+        <line num="37" count="8" type="stmt"/>
+        <line num="38" count="8" type="stmt"/>
+        <line num="41" count="10" type="stmt"/>
+        <line num="45" count="35" type="stmt"/>
       </file>
       <file name="list.component.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/pages/sessions/components/list/list.component.ts">
         <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
-        <line num="18" count="42" type="cond" truecount="2" falsecount="0"/>
-        <line num="19" count="16" type="stmt"/>
-        <line num="20" count="16" type="stmt"/>
-        <line num="22" count="16" type="stmt"/>
-        <line num="25" count="100" type="stmt"/>
+        <line num="18" count="85" type="cond" truecount="2" falsecount="0"/>
+        <line num="19" count="35" type="stmt"/>
+        <line num="20" count="35" type="stmt"/>
+        <line num="22" count="35" type="stmt"/>
+        <line num="25" count="216" type="stmt"/>
       </file>
     </package>
-    <package name="src.app.shared">
+    <package name="front.src.app.shared">
       <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
       <file name="material.module.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/app/shared/material.module.ts">
         <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
-        <line num="32" count="26" type="stmt"/>
-        <line num="71" count="96" type="cond" truecount="2" falsecount="0"/>
+        <line num="32" count="50" type="stmt"/>
+        <line num="71" count="194" type="cond" truecount="2" falsecount="0"/>
+      </file>
+    </package>
+    <package name="front.src.environments">
+      <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="environment.prod.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/environments/environment.prod.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+      <file name="environment.ts" path="/Users/edouard/Documents/Formation/Projets/Projet_4/Testez-et-am-liorez-une-application-full-stack/front/src/environments/environment.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
       </file>
     </package>
   </project>

@@ -67,6 +67,14 @@ describe('MeComponent', () => {
     expect(component.user).toEqual(user);
   });
 
+  it('returns to the previous page', () => {
+    const back = jest.spyOn(window.history, 'back').mockImplementation(() => {});
+
+    component.back();
+
+    expect(back).toHaveBeenCalledTimes(1);
+  });
+
   it('requests deletion of the connected user account', () => {
     // La suppression doit cibler l'utilisateur actuellement connecté.
     component.delete();
